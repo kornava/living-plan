@@ -7,86 +7,85 @@
 <style>
   :root{
     --fg: var(--foreground, #1d1c19);
-    --mut: var(--muted-foreground, #78736b);
+    --mut: var(--muted-foreground, #7a766e);
     --acc: var(--accent, #b45309);
-    --brd: var(--border, rgba(125,125,125,.28));
-    --cd: var(--card, rgba(125,125,125,.08));
+    --brd: var(--border, rgba(125,125,125,.22));
+    --cd: var(--card, rgba(125,125,125,.06));
+    --ln: color-mix(in srgb, var(--mut) 42%, transparent);
   }
   *{box-sizing:border-box}
-  .wrap{padding:10px 2px 26px;display:flex;flex-direction:column;gap:16px;min-width:0}
-  .top{display:flex;flex-direction:column;gap:6px}
-  .trow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  h1{font-size:21px;line-height:1.2;margin:0;font-weight:650;letter-spacing:-.01em}
-  .pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--brd);color:var(--mut);white-space:nowrap}
-  .pill.active{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--acc) 12%,transparent)}
-  .grow{flex:1}
-  .mini{font:inherit;font-size:12px;padding:4px 9px;border-radius:8px;border:1px solid var(--brd);background:transparent;color:var(--fg);cursor:pointer;white-space:nowrap}
-  .mini:hover{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
-  .need{font-size:15px;line-height:1.4;margin:2px 0 0;font-weight:500}
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--brd);white-space:nowrap}
-  .chip.goal{border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);font-weight:600}
-  .tlbox{border:1px solid var(--brd);border-radius:14px;padding:10px 12px 8px;background:var(--cd)}
-  .tlhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-  .klabel{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-  .legend{font-size:11px;color:var(--mut);margin-left:auto;display:flex;align-items:center;gap:10px}
+  .wrap{padding:14px 2px 30px;display:flex;flex-direction:column;min-width:0}
+  header{display:flex;flex-direction:column;gap:5px}
+  .hrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  h1{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0}
+  .status{font-size:11px;color:var(--acc);white-space:nowrap}
+  .sp{flex:1}
+  .ghost{font:inherit;font-size:12px;color:var(--mut);background:none;border:0;cursor:pointer;padding:3px 5px;border-radius:6px}
+  .ghost:hover{color:var(--fg);background:var(--cd)}
+  .need{font-size:15.5px;line-height:1.45;margin:2px 0 0}
+  .meta{font-size:11.5px;color:var(--mut);margin:1px 0 0}
+  .meta .k{font-size:10px;letter-spacing:.09em;text-transform:uppercase;margin-right:4px}
+  .meta .sep{margin:0 6px;opacity:.6}
+  section{margin-top:22px;border-top:1px solid var(--brd);padding-top:13px}
+  .shead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .slabel{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .legend{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:10.5px;color:var(--mut)}
   .lg{display:inline-flex;align-items:center;gap:4px}
-  .lgd{display:inline-block;width:9px;height:9px;border-radius:50%}
+  .lgd{display:inline-block;width:8px;height:8px;border-radius:50%}
   .lgd.inforce{background:var(--acc)}
   .lgd.proposed{border:1.5px solid var(--acc)}
   .lgd.paused{border:1.5px solid var(--mut)}
-  .tl{position:relative}
-  .tl::before{content:"";position:absolute;left:9px;top:14px;bottom:14px;width:2px;background:var(--brd);z-index:0}
-  .step{display:grid;grid-template-columns:24px 1fr;column-gap:10px;position:relative}
-  .step.side{margin-left:38px}
-  .rail{position:relative;z-index:1}
-  .step.side .rail::before{content:"";position:absolute;left:-29px;top:13px;width:33px;height:2px;background:var(--brd)}
-  .dot{position:absolute;left:4px;top:8px;width:12px;height:12px;border-radius:50%;border:2px solid var(--brd);background:var(--cd);z-index:1}
-  .dot.inforce{background:var(--acc);border-color:var(--acc)}
-  .dot.paused{border-color:var(--mut);background:var(--cd)}
-  .dot.proposed{border-color:var(--acc);background:var(--cd)}
-  .row{display:flex;align-items:center;gap:8px}
-  .head{display:flex;align-items:baseline;gap:8px;flex:1;min-width:0;background:transparent;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:4px 4px}
-  .date{font-size:11px;color:var(--mut);white-space:nowrap;min-width:40px}
-  .title{font-size:14px;font-weight:600;line-height:1.3}
-  .st{font-size:10.5px;color:var(--mut);border:1px solid var(--brd);border-radius:999px;padding:0 6px;white-space:nowrap}
-  .st.proposed{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
-  .st.paused{color:var(--mut)}
-  .br{font:inherit;font-size:11px;padding:3px 8px;border-radius:8px;border:1px dashed color-mix(in srgb,var(--acc) 50%,transparent);color:var(--acc);background:transparent;cursor:pointer;white-space:nowrap}
-  .br:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
-  .fork{font-size:11px;color:var(--mut);margin:-2px 0 2px 4px}
-  .linkish{font:inherit;font-size:inherit;border:0;background:transparent;color:var(--acc);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
-  .detail{margin:2px 4px 10px;padding:10px 12px;border:1px solid var(--brd);border-radius:10px;background:var(--cd)}
-  .dcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .detail h4{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 3px;font-weight:600}
-  .detail h4 + ul, .detail h4 + p{margin-bottom:8px}
-  .detail ul{margin:0 0 8px;padding-left:16px;font-size:12.5px}
+
+  .tree{position:relative;margin-top:8px}
+  .tree::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:2px;background:var(--ln)}
+  .node{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:10px;position:relative}
+  .node .dot{position:absolute;left:3px;top:10px;width:12px;height:12px;border-radius:50%;border:2px solid var(--brd);background:var(--cd);z-index:1}
+  .node .dot.inforce{background:var(--acc);border-color:var(--acc)}
+  .node .dot.proposed{border-color:var(--acc)}
+  .node .dot.paused{border-color:var(--mut)}
+  .row{display:flex;align-items:center;gap:8px;min-height:32px}
+  .head{display:flex;align-items:baseline;gap:8px;flex:1;min-width:0;background:none;border:0;padding:2px 0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .date{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:38px;white-space:nowrap}
+  .title{font-size:14px;font-weight:560;line-height:1.35}
+  .st{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+  .st.proposed{color:var(--acc)}
+  .node.proposed .title{font-weight:500}
+  .node.paused .title{color:var(--mut);font-weight:500}
+  .here{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);white-space:nowrap;margin-left:2px}
+  .br{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11px;color:var(--mut);background:none;border:0;padding:2px 4px;border-radius:6px;cursor:pointer;opacity:.6;transition:opacity .12s,color .12s;white-space:nowrap}
+  .node:hover .br,.node:focus-within .br{opacity:1}
+  .br:hover{color:var(--acc)}
+  .br svg{width:12px;height:12px}
+  .branch{position:relative;margin-left:26px}
+  .branch::before{content:"";position:absolute;left:9px;top:0;bottom:16px;width:2px;background:var(--ln)}
+  .branch::after{content:"";position:absolute;left:-17px;top:15px;width:26px;height:2px;background:var(--ln)}
+  .detail{margin:2px 0 10px;padding:10px 12px 10px 14px;background:var(--cd);border-radius:10px}
+  .dcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .detail h4{margin:0 0 4px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  .detail ul{margin:0;padding-left:15px;font-size:12.5px;line-height:1.45}
   .detail li{margin:2px 0}
   ul.ass{list-style:none;padding-left:0}
   ul.ass li{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
-  .ast{font-size:10px;border:1px solid var(--brd);border-radius:999px;padding:0 6px;white-space:nowrap;color:var(--mut)}
+  .ast{font-size:10px;border:1px solid var(--brd);border-radius:999px;padding:0 6px;color:var(--mut);white-space:nowrap}
   .ast.ok{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
   .ast.bad{color:var(--acc);border-color:var(--acc);font-weight:600}
-  .alts{font-size:12.5px;margin:0;color:var(--mut)}
-  .dacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .btn{font:inherit;font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--brd);background:transparent;color:var(--fg);cursor:pointer}
-  .btn:hover{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
-  .btn.primary{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);font-weight:600}
-  .edit label{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:6px 0 2px}
+  .alts{font-size:12.5px;margin:0;color:var(--mut);line-height:1.45}
+  .dacts{display:flex;gap:8px;margin-top:9px}
+  .edit label{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:6px 0 2px}
   .edit input,.edit textarea{width:100%;font:inherit;font-size:13px;color:var(--fg);background:transparent;border:1px solid var(--brd);border-radius:8px;padding:5px 8px}
   .edit textarea{resize:vertical}
-  .tadd{padding:4px 0 0 34px}
-  .fbox{border:1px solid var(--brd);border-radius:14px;padding:10px 12px;background:var(--cd)}
-  .fhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
-  .finding{display:flex;gap:9px;padding:8px 0;border-top:1px solid var(--brd)}
-  .finding:first-of-type{border-top:0;padding-top:4px}
-  .dotf{width:7px;height:7px;border-radius:50%;flex:none;margin-top:6px;background:var(--acc)}
+  .newstep{margin:8px 0 0 32px;font:inherit;font-size:12px;color:var(--mut);background:none;border:0;padding:3px 0;cursor:pointer}
+  .newstep:hover{color:var(--acc)}
+  .findings{margin-top:2px}
+  .finding{display:flex;gap:9px;padding:9px 0;border-top:1px solid var(--brd)}
+  .finding:first-child{border-top:0;padding-top:2px;margin-top:4px}
+  .dotf{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none;margin-top:7px}
   .finding.soft .dotf{background:var(--mut)}
-  .fbody{min-width:0}
-  .ft{font-size:13px;line-height:1.4}
-  .fmeta{font-size:11px;color:var(--mut);margin-top:1px}
-  .facts{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
-  .foot{font-size:11px;color:var(--mut);line-height:1.5;margin:0}
+  .ft{font-size:13px;line-height:1.45}
+  .fmeta{font-size:11px;color:var(--mut);margin-top:2px}
+  .facts{display:flex;gap:4px;margin-top:4px}
+  .whe{font-size:11px;color:var(--mut);margin-left:6px}
+  .foot{font-size:11px;color:var(--mut);line-height:1.5;margin:22px 0 0;padding-top:10px;border-top:1px solid var(--brd)}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
   .modal[hidden]{display:none}
   .msheet{background:var(--card, #fff);border:1px solid var(--brd);border-radius:14px;max-width:760px;width:100%;max-height:84vh;display:flex;flex-direction:column;padding:12px 14px;color:var(--fg)}
@@ -95,49 +94,43 @@
   .mfoot{font-size:11px;color:var(--mut)}
   #toast{position:fixed;right:16px;bottom:16px;max-width:430px;font-size:12px;padding:8px 12px;border-radius:10px;border:1px solid var(--brd);background:var(--card, #fff);color:var(--fg);opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
   #toast.on{opacity:1}
-  @media (max-width:640px){.dcols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header class="top">
-    <div class="trow">
+  <header>
+    <div class="hrow">
       <h1>AI agency — earn quickly</h1>
-      <span class="pill active">active</span>
-      <span class="grow"></span>
-      <button class="mini" onclick="rechallenge()">↻ Re-challenge</button>
-      <button class="mini" onclick="openMD()">.md</button>
+      <span class="status">● active</span>
+      <span class="sp"></span>
+      <button class="ghost" onclick="rechallenge()">↻ Re-challenge</button>
+      <button class="ghost" onclick="openMD()">.md</button>
     </div>
     <p class="need">Make money quickly by selling AI work I can deliver on my own, with what I already run.</p>
-    <div class="chips">
-      <span class="chip goal">first paying client in 3 months</span>
-      <span class="chip">solo</span>
-      <span class="chip">quick cash</span>
-      <span class="chip">low upfront cost</span>
-      <span class="chip">Hermes-first</span>
-    </div>
+    <p class="meta"><span class="k">goal</span>first paying client in 3 months<span class="sep">·</span><span class="k">limits</span>solo · quick cash · low upfront cost · Hermes-first</p>
   </header>
 
-  <section class="tlbox">
-    <div class="tlhead">
-      <span class="klabel">Path</span>
+  <section>
+    <div class="shead">
+      <span class="slabel">Path</span>
       <span class="legend">
         <span class="lg"><i class="lgd inforce"></i>in force</span>
         <span class="lg"><i class="lgd proposed"></i>proposed</span>
         <span class="lg"><i class="lgd paused"></i>paused</span>
       </span>
     </div>
-    <div class="tl" id="tl"></div>
-    <div class="tadd"><button class="btn" onclick="addNext()">＋ next decision</button></div>
+    <div class="tree" id="tree"></div>
+    <button class="newstep" onclick="addNext()">＋ next decision</button>
   </section>
 
-  <section class="fbox">
-    <div class="fhead">
-      <span class="klabel">Challenger · 12 Dec</span>
+  <section>
+    <div class="shead">
+      <span class="slabel">Challenger</span>
+      <span class="whe">12 Dec</span>
       <span class="legend">quiet unless it could change a decision</span>
     </div>
-    <div id="findings"></div>
+    <div class="findings" id="findings"></div>
   </section>
 
   <p class="foot">Mockup · example data · every button sends a prompt to Hermes · source of truth: PLANS/ai-agency.md</p>
@@ -145,7 +138,7 @@
 
 <div class="modal" id="mdmodal" hidden onclick="if(event.target===this)closeMD()">
   <div class="msheet">
-    <div class="mhead"><span>PLANS/ai-agency.md</span><span class="grow"></span><button class="mini" onclick="closeMD()">✕</button></div>
+    <div class="mhead"><span>PLANS/ai-agency.md</span><span class="sp"></span><button class="ghost" onclick="closeMD()">✕</button></div>
     <pre id="mdpre"></pre>
     <div class="mfoot">This file is the truth — the page is generated from it, and an agent reads and edits the same file.</div>
   </div>
@@ -198,6 +191,10 @@ Make money quickly by selling AI work I can deliver on my own, with what I alrea
     why: Two sources say SMBs buy a diagnosis before a bot. The audit checklist is already written.
     assumes: buyers will pay €150 for an audit (untested)
 
+- **a2** · 2026-12-18 · Cap the audit at two hours for €150 · proposed
+    why: Keeps the first sale small and fast.
+    assumes: two hours covers the checklist (untested)
+
 ### model-y · proposed · fork d3
 
 - **b2** · 2026-12-12 · Move client demos to model Y · proposed
@@ -217,8 +214,7 @@ Make money quickly by selling AI work I can deliver on my own, with what I alrea
 `;
 
 const PLAN = {
-  id: 'ai-agency',
-  steps: [
+  main: [
     { id:'d1', date:'3 Nov', title:'Sell AI chat-bots to local businesses', state:'in force',
       why:['Easiest AI offer to explain in a first call.','People around me run shops — direct access.'],
       ass:[{t:'SMBs here will pay for a chat-bot',s:'untested'},{t:'A bot can be delivered in under a week',s:'tested'}],
@@ -227,19 +223,30 @@ const PLAN = {
       why:['Already running 9 profiles — no new tool to maintain.','Telegram is the front door I use daily.'],
       ass:[{t:'Hermes can serve client-facing flows',s:'untested'},{t:'Clients accept talking to a Telegram bot',s:'untested'}],
       alts:'n8n cloud (€20+/mo) · OpenAI Assistants (lock-in)' },
-    { id:'d3', date:'21 Nov', title:'DeepSeek Flash as the default model', state:'in force',
+    { id:'d3', date:'21 Nov', title:'DeepSeek Flash as the default model', state:'in force', here:true,
       why:['Cheapest: $0.15/$0.60 per 1M tokens off-peak.','Fast enough for live demos.'],
       ass:[{t:'Quality is enough for client demos',s:'tested'},{t:'Pricing stays low',s:'untested'}],
-      alts:'DeepSeek Pro (~5×) · GPT-class via API' },
-    { id:'p1', date:'5 Dec', title:'Resell n8n templates', state:'paused', side:true, fork:'d1',
-      why:['Looked like quick cash: template shop + Gumroad.','Closed after 2 weeks with no buyer signal.'],
-      ass:[{t:'Buyers exist for template packs', s:'challenged'}], alts:'—' },
-    { id:'a1', date:'12 Dec', title:'Lead with a paid automation audit', state:'proposed', side:true, fork:'d2',
-      why:['Two sources say SMBs buy a diagnosis before a bot.','The audit checklist is already written.'],
-      ass:[{t:'Buyers will pay €150 for an audit', s:'untested'}], alts:'—' },
-    { id:'b2', date:'12 Dec', title:'Move client demos to model Y', state:'proposed', side:true, fork:'d3',
-      why:['Model Y is ~30% cheaper on your two demo prompts.','Same provider — no new account to manage.'],
-      ass:[{t:'Quality holds on your demo tasks', s:'untested'}], alts:'Keep DeepSeek Flash' }
+      alts:'DeepSeek Pro (~5×) · GPT-class via API' }
+  ],
+  paths: [
+    { id:'n8n', state:'paused', fork:'d1', steps:[
+      { id:'p1', date:'5 Dec', title:'Resell n8n templates', state:'paused',
+        why:['Looked like quick cash: template shop + Gumroad.','Closed after 2 weeks with no buyer signal.'],
+        ass:[{t:'Buyers exist for template packs',s:'challenged'}], alts:'—' }
+    ]},
+    { id:'audit', state:'proposed', fork:'d2', steps:[
+      { id:'a1', date:'12 Dec', title:'Lead with a paid automation audit', state:'proposed',
+        why:['Two sources say SMBs buy a diagnosis before a bot.','The audit checklist is already written.'],
+        ass:[{t:'Buyers will pay €150 for an audit',s:'untested'}], alts:'—' },
+      { id:'a2', date:'18 Dec', title:'Cap the audit at two hours for €150', state:'proposed',
+        why:['Keeps the first sale small and fast.'],
+        ass:[{t:'Two hours covers the checklist',s:'untested'}], alts:'—' }
+    ]},
+    { id:'modely', state:'proposed', fork:'d3', steps:[
+      { id:'b2', date:'12 Dec', title:'Move client demos to model Y', state:'proposed',
+        why:['Model Y is ~30% cheaper on your two demo prompts.','Same provider — no new account to manage.'],
+        ass:[{t:'Quality holds on your demo tasks',s:'untested'}], alts:'Keep DeepSeek Flash' }
+    ]}
   ],
   findings: [
     { step:'b2', hot:true, text:'<b>model Y</b> is ~30% cheaper on your two demo prompts.', meta:'targets d3 · high confidence · benchmark · changelog' },
@@ -247,7 +254,11 @@ const PLAN = {
   ]
 };
 
-let sel = 'd2';
+const NODES = {};
+PLAN.main.forEach(n => NODES[n.id] = n);
+PLAN.paths.forEach(p => p.steps.forEach(n => NODES[n.id] = n));
+
+let sel = new URLSearchParams(location.search).get('sel') || null;
 let editing = null;
 let toastTimer;
 
@@ -270,20 +281,23 @@ function sendHermes(text){
   }
 }
 
-function stateClass(s){ return s === 'in force' ? 'inforce' : s === 'paused' ? 'paused' : 'proposed'; }
+function stateClass(s){ return s === 'in force' ? 'inforce' : s; }
 function stChip(s){ return s === 'in force' ? '' : '<span class="st ' + stateClass(s) + '">' + s + '</span>'; }
+
+const FORK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="4" r="2.5"/><circle cx="6" cy="20" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M6 6.5v11M18 9.5a7 7 0 0 1-7 7H6"/></svg>';
 
 function detailHTML(n){
   const why = n.why.map(w => '<li>' + esc(w) + '</li>').join('');
   const ass = n.ass.map(a => '<li><span class="ast ' + (a.s === 'tested' ? 'ok' : a.s === 'untested' ? '' : 'bad') + '">' + a.s + '</span><span>' + esc(a.t) + '</span></li>').join('');
   return '<div class="detail">' +
     '<div class="dcols">' +
-      '<div><h4>Why</h4><ul>' + why + '</ul><h4>Not chosen</h4><p class="alts">' + esc(n.alts) + '</p></div>' +
+      '<div><h4>Why</h4><ul>' + why + '</ul></div>' +
       '<div><h4>Assumes</h4><ul class="ass">' + ass + '</ul></div>' +
+      '<div><h4>Not chosen</h4><p class="alts">' + esc(n.alts) + '</p></div>' +
     '</div>' +
     '<div class="dacts">' +
-      '<button class="btn" onclick="edit(\'' + n.id + '\')">✎ Edit</button>' +
-      '<button class="btn" onclick="ask(\'' + n.id + '\')">Ask Challenger</button>' +
+      '<button class="ghost" onclick="edit(\'' + n.id + '\')">✎ Edit</button>' +
+      '<button class="ghost" onclick="ask(\'' + n.id + '\')">Ask Challenger</button>' +
     '</div>' +
   '</div>';
 }
@@ -297,57 +311,60 @@ function editHTML(n){
     '<label>Assumes — “text | state” per line<textarea id="e-ass" rows="2">' + esc(assTxt) + '</textarea></label>' +
     '<label>Not chosen<input id="e-alts" value="' + esc(n.alts) + '"></label>' +
     '<div class="dacts">' +
-      '<button class="btn primary" onclick="save(\'' + n.id + '\')">Save → Hermes</button>' +
-      '<button class="btn" onclick="edit(null)">Cancel</button>' +
+      '<button class="ghost" onclick="save(\'' + n.id + '\')" style="color:var(--acc)">Save → Hermes</button>' +
+      '<button class="ghost" onclick="edit(null)">Cancel</button>' +
     '</div>' +
   '</div>';
 }
 
-function stepHTML(n){
+function nodeHTML(n){
   const isSel = sel === n.id;
-  return '<div class="step ' + (n.side ? 'side' : '') + '">' +
+  return '<div class="node ' + stateClass(n.state) + '">' +
     '<div class="rail"><span class="dot ' + stateClass(n.state) + '"></span></div>' +
-    '<div class="body' + (isSel ? ' sel' : '') + '">' +
+    '<div class="body">' +
       '<div class="row">' +
-        '<button class="head" onclick="select(\'' + n.id + '\')">' +
+        '<button class="head" onclick="toggle(\'' + n.id + '\')">' +
           '<span class="date">' + n.date + '</span>' +
           '<span class="title">' + esc(n.title) + '</span>' +
           stChip(n.state) +
+          (n.here ? '<span class="here">● you are here</span>' : '') +
         '</button>' +
-        '<button class="br" onclick="branchFrom(\'' + n.id + '\')" title="Start a new path from this decision">＋ branch</button>' +
+        '<button class="br" onclick="branchFrom(\'' + n.id + '\')" title="Branch a new path from this decision">' + FORK_ICON + 'branch</button>' +
       '</div>' +
-      (n.side ? '<div class="fork">↳ fork of <button class="linkish" onclick="select(\'' + n.fork + '\')">' + n.fork + '</button></div>' : '') +
       (isSel ? (editing === n.id ? editHTML(n) : detailHTML(n)) : '') +
     '</div>' +
   '</div>';
 }
 
-function renderFindings(){
+function render(){
+  let out = '';
+  for (const n of PLAN.main) {
+    out += nodeHTML(n);
+    for (const p of PLAN.paths.filter(x => x.fork === n.id)) {
+      out += '<div class="branch">' + p.steps.map(nodeHTML).join('') + '</div>';
+    }
+  }
+  el('tree').innerHTML = out;
   el('findings').innerHTML = PLAN.findings.map(f =>
     '<div class="finding ' + (f.hot ? '' : 'soft') + '">' +
       '<span class="dotf"></span>' +
-      '<div class="fbody">' +
-        '<div class="ft">' + f.text + ' <button class="linkish" onclick="select(\'' + f.step + '\')">open ↗</button></div>' +
+      '<div>' +
+        '<div class="ft">' + f.text + '</div>' +
         '<div class="fmeta">' + f.meta + '</div>' +
         '<div class="facts">' +
-          '<button class="mini" onclick="toast(\'Kept — reminder in 3 months\')">Keep</button>' +
-          '<button class="mini" onclick="toast(\'Dismissed — logged in the review log\')">Dismiss</button>' +
+          '<button class="ghost" onclick="toggle(\'' + f.step + '\')">open ↗</button>' +
+          '<button class="ghost" onclick="toast(\'Kept — reminder in 3 months\')">Keep</button>' +
+          '<button class="ghost" onclick="toast(\'Dismissed — logged in the review log\')">Dismiss</button>' +
         '</div>' +
       '</div>' +
     '</div>'
   ).join('');
 }
 
-function render(){
-  el('tl').innerHTML = PLAN.steps.map(stepHTML).join('');
-  renderFindings();
-}
-
-function select(id){ sel = id; editing = null; render(); }
+function toggle(id){ sel = (sel === id) ? null : id; editing = null; render(); }
 function edit(id){ editing = id; render(); }
-
 function save(id){
-  const n = PLAN.steps.find(s => s.id === id);
+  const n = NODES[id];
   const title = el('e-title').value.trim();
   const why = el('e-why').value.split('\n').map(s => s.trim()).filter(Boolean);
   const ass = el('e-ass').value.split('\n').map(s => s.trim()).filter(Boolean).map(line => {
@@ -355,30 +372,30 @@ function save(id){
     return { t: p[0], s: p[1] || 'untested' };
   });
   const alts = el('e-alts').value.trim();
-  sendHermes('[Living plan] Update ' + PLAN.id + ' / ' + id + ': title “' + title + '”; why: ' + why.join(' / ') + '; assumes: ' + ass.map(a => a.t + ' (' + a.s + ')').join(' / ') + '; not chosen: ' + alts);
+  sendHermes('[Living plan] Update ai-agency / ' + id + ': title “' + title + '”; why: ' + why.join(' / ') + '; assumes: ' + ass.map(a => a.t + ' (' + a.s + ')').join(' / ') + '; not chosen: ' + alts);
   n.title = title; n.why = why; n.ass = ass; n.alts = alts;
   editing = null; render();
   toast('Sent to Hermes — it updates PLANS/ai-agency.md and redraws this page');
 }
-
 function branchFrom(id){
-  const n = PLAN.steps.find(s => s.id === id);
-  sendHermes('[Living plan] Branch a new path from ' + id + ' (“' + n.title + '”) in ' + PLAN.id + '.');
+  const n = NODES[id];
+  sendHermes('[Living plan] Branch a new path from ' + id + ' (“' + n.title + '”) in ai-agency.');
 }
 function ask(id){
-  const n = PLAN.steps.find(s => s.id === id);
+  const n = NODES[id];
   sendHermes('[Living plan] Challenger: test ' + id + ' (“' + n.title + '”) and its assumptions.');
 }
 function rechallenge(){
   sendHermes('[Living plan] Re-challenge the whole plan “AI agency — earn quickly”: the need, the assumptions, the tools, the path.');
 }
 function addNext(){
-  sendHermes('[Living plan] Add the next decision on the active path of ' + PLAN.id + '.');
+  sendHermes('[Living plan] Add the next decision on the active path of ai-agency.');
 }
 function openMD(){ el('mdpre').textContent = MD; el('mdmodal').hidden = false; }
 function closeMD(){ el('mdmodal').hidden = true; }
 
 render();
+if (new URLSearchParams(location.search).get('md')) openMD();
 </script>
 </body>
 </html>

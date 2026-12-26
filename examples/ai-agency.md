@@ -43,6 +43,10 @@ Make money quickly by selling AI work I can deliver on my own, with what I alrea
     why: Two sources say SMBs buy a diagnosis before a bot. The audit checklist is already written.
     assumes: buyers will pay €150 for an audit (untested)
 
+- **a2** · 2026-12-18 · Cap the audit at two hours for €150 · proposed
+    why: Keeps the first sale small and fast.
+    assumes: two hours covers the checklist (untested)
+
 ### model-y · proposed · fork d3
 
 - **b2** · 2026-12-12 · Move client demos to model Y · proposed
