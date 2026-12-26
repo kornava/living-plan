@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit log — AI agency</title>
+<style>
+  :root{--bg:#0a0d12;--fg:#dfe4ec;--mut:#7f8a9c;--line:#1b2230;--acc:#f5a524;--teal:#2dd4bf;--blue:#60a5fa;--gray:#6b7486;--red:#f87171}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg)}
+  body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:26px 22px 50px}
+  .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .repo{color:var(--mut);font-size:12px}
+  .repo b{color:var(--fg);font-weight:600}
+  .on{color:var(--acc)}
+  h1{font-size:19px;font-weight:600;margin:6px 0 2px;letter-spacing:-.01em}
+  .need{color:var(--mut);font-size:12.5px;margin:0}
+  .meta{color:var(--mut);font-size:11.5px;margin-top:6px}
+  .meta span{margin-right:16px}
+  .meta i{font-style:normal;color:var(--fg)}
+  .acts button{font:inherit;font-size:12px;color:var(--mut);background:none;border:0;cursor:pointer;padding:0;margin-left:12px}
+  .acts button:hover{color:var(--acc)}
+  hr{border:0;border-top:1px solid var(--line);margin:18px 0 10px}
+  .cols{display:grid;grid-template-columns:34px 30px 84px minmax(0,1fr) 82px 96px 46px;gap:10px;padding:0 8px 6px;color:var(--mut);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+  .log{display:flex;flex-direction:column}
+  .row{display:grid;grid-template-columns:34px 30px 84px minmax(0,1fr) 82px 96px 46px;gap:10px;align-items:baseline;padding:6px 8px;border-radius:6px;cursor:pointer;border:0;background:none;color:inherit;font:inherit;text-align:left;width:100%}
+  .row:hover{background:rgba(255,255,255,.045)}
+  .row .g{color:var(--mut);font-size:12px;white-space:pre}
+  .row .id{color:var(--acc);font-size:12px}
+  .row .date{color:var(--mut);font-size:11.5px}
+  .row .ttl{color:var(--fg)}
+  .row.inforce .ttl{font-weight:600}
+  .row.proposed .ttl{color:#b9c2d2}
+  .row.paused .ttl{color:var(--mut)}
+  .row .st{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+  .row.inforce .st{color:var(--acc)}
+  .row.proposed .st{color:var(--teal)}
+  .row.paused .st{color:var(--gray)}
+  .row .path{color:var(--mut);font-size:10.5px;text-align:right}
+  .now{color:var(--acc);font-size:10.5px;letter-spacing:.06em}
+  .detail{margin:2px 8px 10px 64px;padding:10px 12px;border-left:2px solid var(--line);color:#c3cbda;font-size:12.5px;display:none;white-space:pre-wrap}
+  .detail.open{display:block}
+  .detail b{color:var(--mut);font-weight:600}
+  .detail .k{color:var(--mut)}
+  .detail .bt{color:var(--acc);cursor:pointer;background:none;border:0;font:inherit;padding:0;margin-right:12px}
+  .find{margin-top:4px}
+  .frow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:7px 8px;align-items:baseline;border-radius:6px}
+  .frow:hover{background:rgba(255,255,255,.045)}
+  .frow .dot{color:var(--acc)}
+  .frow.soft .dot{color:var(--gray)}
+  .frow .t{color:var(--fg)}
+  .frow .sub{color:var(--mut);font-size:11.5px}
+  .frow button{font:inherit;font-size:11.5px;color:var(--mut);background:none;border:0;cursor:pointer;padding:0;margin-left:10px}
+  .frow button:hover{color:var(--acc)}
+  .foot{color:var(--mut);font-size:11px;margin-top:26px}
+  @media (max-width:720px){.cols{display:none}.row{grid-template-columns:30px 88px minmax(0,1fr) 78px;gap:8px}.row .date,.row .path,.row .id{display:none}.detail{margin-left:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div class="repo">living-plan/<b>ai-agency</b> · <span class="on">● active</span></div>
+    <div class="acts">
+      <button onclick="say('re-challenge queued')">↻ re-challenge</button>
+      <button onclick="say('cat PLANS/ai-agency.md')">cat .md</button>
+    </div>
+  </div>
+  <h1>AI agency — earn quickly</h1>
+  <p class="need">Make money quickly by selling AI work I can deliver on my own, with what I already run.</p>
+  <div class="meta"><span>goal <i>first paying client in 3 months</i></span><span>limits <i>solo · quick cash · low upfront · Hermes-first</i></span><span>reviewed <i>2026-12-12</i></span></div>
+
+  <hr>
+
+  <div class="cols"><span></span><span>id</span><span>date</span><span>decision</span><span>state</span><span>path</span><span></span></div>
+  <div class="log" id="log"></div>
+
+  <hr>
+
+  <div class="cols"><span></span><span>f</span><span>2026-12-12</span><span>Challenger findings</span><span></span><span></span><span></span></div>
+  <div class="find" id="find"></div>
+
+  <p class="foot">Variant C — “Commit log”. Example data · mockup only.</p>
+</div>
+<div id="toast" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#dfe4ec;color:#0a0d12;font-size:12px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
+<script>
+const N = {
+  d1:{date:'2026-11-03', title:'Sell AI chat-bots to local businesses', state:'in force', cls:'inforce', path:'main',
+      why:['Easiest AI offer to explain in a first call.','People around me run shops — direct access.'],
+      ass:[['SMBs here will pay for a chat-bot','untested'],['A bot can be delivered in under a week','tested']],
+      alts:'Automation audits first · n8n template shop', g:'●'},
+  p1:{date:'2026-12-05', title:'Resell n8n templates', state:'paused', cls:'paused', path:'n8n-templates', g:'├─○',
+      why:['Looked like quick cash: template shop + Gumroad.','Closed after 2 weeks with no buyer signal.'],
+      ass:[['Buyers exist for template packs','challenged']], alts:'—'},
+  d2:{date:'2026-11-09', title:'Build the offer on Hermes', state:'in force', cls:'inforce', path:'main', g:'●',
+      why:['Already running 9 profiles — no new tool to maintain.','Telegram is the front door I use daily.'],
+      ass:[['Hermes can serve client-facing flows','untested'],['Clients accept talking to a Telegram bot','untested']],
+      alts:'n8n cloud (€20+/mo) · OpenAI Assistants (lock-in)'},
+  a1:{date:'2026-12-12', title:'Lead with a paid automation audit', state:'proposed', cls:'proposed', path:'audit-first', g:'├─◌',
+      why:['Two sources say SMBs buy a diagnosis before a bot.','The audit checklist is already written.'],
+      ass:[['Buyers will pay €150 for an audit','untested']], alts:'—'},
+  a2:{date:'2026-12-18', title:'Cap the audit at two hours for €150', state:'proposed', cls:'proposed', path:'audit-first', g:'│ ◌',
+      why:['Keeps the first sale small and fast.'], ass:[['Two hours covers the checklist','untested']], alts:'—'},
+  d3:{date:'2026-11-21', title:'DeepSeek Flash as the default model', state:'in force', cls:'inforce', path:'main', g:'●', now:true,
+      why:['Cheapest — $0.15/$0.60 per 1M tokens off-peak.','Fast enough for live demos.'],
+      ass:[['Quality is enough for client demos','tested'],['Pricing stays low','untested']],
+      alts:'DeepSeek Pro (~5×) · GPT-class via API'},
+  b2:{date:'2026-12-12', title:'Move client demos to model Y', state:'proposed', cls:'proposed', path:'model-y', g:'└─◌',
+      why:['Model Y is ~30% cheaper on your two demo prompts.','Same provider — no new account to manage.'],
+      ass:[['Quality holds on your demo tasks','untested']], alts:'Keep DeepSeek Flash'}
+};
+const ORDER = ['d1','p1','d2','a1','a2','d3','b2'];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+const log = document.getElementById('log');
+ORDER.forEach(id => {
+  const n = N[id];
+  const row = document.createElement('button');
+  row.className = 'row ' + n.cls;
+  row.innerHTML = '<span class="g">' + esc(n.g) + '</span><span class="id">' + id + '</span><span class="date">' + n.date + '</span>' +
+    '<span class="ttl">' + esc(n.title) + '</span><span class="st">' + n.state + '</span><span class="path">' + n.path + '</span>' +
+    '<span>' + (n.now ? '<span class="now">← now</span>' : '') + '</span>';
+  const det = document.createElement('div');
+  det.className = 'detail';
+  det.id = 'det-' + id;
+  det.innerHTML = '<b>why</b>\n' + n.why.map(w => '  · ' + esc(w)).join('\n') +
+    '\n<b>assumes</b>\n' + n.ass.map(a => '  [' + a[1] + '] ' + esc(a[0])).join('\n') +
+    '\n<b>not chosen</b>\n  ' + esc(n.alts) +
+    '\n\n<button class="bt" onclick="say(\'branch from ' + id + '\')">＋ branch from here</button><button class="bt" onclick="say(\'edit ' + id + '\')">✎ edit</button>';
+  row.addEventListener('click', () => det.classList.toggle('open'));
+  log.appendChild(row); log.appendChild(det);
+});
+const F = [
+  {hot:true, text:'Model choice is beaten — <b style="color:#fff;font-weight:600">model Y</b> is ~30% cheaper on your two demo prompts.', sub:'targets d3 · high confidence · benchmark · changelog', open:'b2'},
+  {hot:false, text:'“Clients accept a Telegram bot” is still untested after 6 weeks.', sub:'targets d2 · medium confidence', open:'d2'}
+];
+document.getElementById('find').innerHTML = F.map(f =>
+  '<div class="frow ' + (f.hot ? '' : 'soft') + '"><span class="dot">' + (f.hot ? '●' : '○') + '</span>' +
+  '<div><div class="t">' + f.text + '</div><div class="sub">' + f.sub + '</div></div>' +
+  '<div><button onclick="say(\'open ' + f.open + '\')">open ↗</button><button onclick="say(\'kept\')">keep</button><button onclick="say(\'dismissed\')">dismiss</button></div></div>'
+).join('');
+let tt;
+function say(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800);}
+</script>
+</body>
+</html>

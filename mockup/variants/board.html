@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board — AI agency</title>
+<style>
+  :root{--bg:#f5f5f2;--fg:#1c1c1a;--mut:#77746b;--acc:#b45309;--line:#e2e2dd;--col:#ececea}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg)}
+  body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:26px 22px 40px}
+  .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .kick{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut)}
+  h1{font-size:24px;margin:3px 0 2px;font-weight:650;letter-spacing:-.01em}
+  .need{font-size:14px;color:#3b3a35;margin:0}
+  .meta{font-size:11.5px;color:var(--mut);margin-top:5px}
+  .meta b{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-right:4px}
+  .meta span{margin-right:14px}
+  .ghost{font:inherit;font-size:12px;color:var(--mut);background:none;border:0;cursor:pointer;padding:3px 6px;border-radius:6px}
+  .ghost:hover{color:var(--fg);background:rgba(0,0,0,.05)}
+  .board{display:flex;gap:12px;align-items:flex-start;margin-top:20px;overflow-x:auto;padding-bottom:4px}
+  .col{flex:1 1 0;min-width:240px;background:var(--col);border-radius:14px;padding:10px 10px 12px;display:flex;flex-direction:column;gap:7px}
+  .col.main{background:#e7e6e0}
+  .ch{display:flex;align-items:baseline;gap:6px;padding:2px 3px 4px}
+  .pname{font-size:11.5px;font-weight:700;letter-spacing:.02em}
+  .stt{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+  .stt.active{color:var(--acc)}
+  .stt.proposed{color:var(--acc)}
+  .forkbtn{margin-left:auto;font:inherit;font-size:10.5px;color:var(--mut);background:none;border:0;cursor:pointer;padding:0}
+  .forkbtn:hover{color:var(--acc)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}
+  .card:hover{border-color:#cfcfc8}
+  .card .cd{font-size:10.5px;color:var(--mut)}
+  .card h3{font-size:13.5px;line-height:1.35;margin:2px 0 3px;font-weight:600}
+  .card .why{font-size:12px;color:var(--mut);margin:0}
+  .card .det{display:none;margin-top:7px;border-top:1px solid #efefe9;padding-top:6px;font-size:11.5px;color:#4d4b44}
+  .card.open .det{display:block}
+  .card .det h4{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:6px 0 2px}
+  .card .det ul{margin:0;padding-left:15px}
+  .card .det li{margin:1px 0}
+  .card .tag{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:0 6px;color:var(--mut);white-space:nowrap}
+  .card .tag.ok{color:var(--acc);border-color:rgba(180,83,9,.4)}
+  .card .tag.bad{color:#9b2c2c;border-color:#9b2c2c}
+  .card.paused{opacity:.68}
+  .card.paused h3{text-decoration:line-through;text-decoration-color:#aaa}
+  .card.proposed h3{font-weight:550}
+  .flash{animation:flash 1.4s ease}
+  @keyframes flash{0%{box-shadow:0 0 0 3px rgba(180,83,9,.5)}100%{box-shadow:0 0 0 0 rgba(180,83,9,0)}}
+  .here{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-left:5px}
+  .chal{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+  .chal .ck{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+  .cf{display:flex;gap:8px;align-items:baseline;padding:6px 0}
+  .cf .dot{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none;margin-top:6px}
+  .cf.soft .dot{background:var(--mut)}
+  .cf .t{font-size:13px}
+  .cf .sub{font-size:11px;color:var(--mut)}
+  .cf button{font:inherit;font-size:11.5px;color:var(--mut);background:none;border:0;cursor:pointer;padding:0;margin-left:8px}
+  .cf button:hover{color:var(--acc)}
+  .foot{font-size:11px;color:var(--mut);margin-top:20px}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1c1c1a;color:#f5f5f2;font-size:12px;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+  #toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div>
+      <div class="kick">Living plan · board</div>
+      <h1>AI agency — earn quickly</h1>
+      <p class="need">Make money quickly by selling AI work I can deliver on my own, with what I already run.</p>
+      <div class="meta">
+        <span><b>goal</b>first paying client in 3 months</span>
+        <span><b>limits</b>solo · quick cash · low upfront · Hermes-first</span>
+        <span><b>reviewed</b>12 Dec</span>
+      </div>
+    </div>
+    <div>
+      <button class="ghost" onclick="say('Re-challenge')">↻ Re-challenge</button>
+      <button class="ghost" onclick="say('Opens PLANS/ai-agency.md')">.md</button>
+    </div>
+  </div>
+
+  <div class="board" id="board"></div>
+
+  <div class="chal" id="chal"></div>
+
+  <p class="foot">Variant D — “Board”. Example data · mockup only.</p>
+</div>
+<div id="toast"></div>
+<script>
+const PATHS = [
+  {id:'main', name:'main', state:'active', cards:[
+    {id:'d1', date:'3 Nov', title:'Sell AI chat-bots to local businesses', state:'inforce',
+     why:'Easiest AI offer to explain in a first call. People around me run shops.',
+     full:['Easiest AI offer to explain in a first call.','People around me run shops — direct access.'],
+     ass:[['SMBs here will pay for a chat-bot','untested'],['A bot can be delivered in under a week','tested']],
+     alts:'Automation audits first · n8n template shop'},
+    {id:'d2', date:'9 Nov', title:'Build the offer on Hermes', state:'inforce',
+     why:'Already running 9 profiles — no new tool. Telegram is the front door.',
+     full:['Already running 9 profiles — no new tool to maintain.','Telegram is the front door I use daily.'],
+     ass:[['Hermes can serve client-facing flows','untested'],['Clients accept talking to a Telegram bot','untested']],
+     alts:'n8n cloud (€20+/mo) · OpenAI Assistants (lock-in)'},
+    {id:'d3', date:'21 Nov', title:'DeepSeek Flash as the default model', state:'inforce', now:true,
+     why:'Cheapest — $0.15/$0.60 per 1M tokens off-peak. Fast for demos.',
+     full:['Cheapest — $0.15/$0.60 per 1M tokens off-peak.','Fast enough for live demos.'],
+     ass:[['Quality is enough for client demos','tested'],['Pricing stays low','untested']],
+     alts:'DeepSeek Pro (~5×) · GPT-class via API'}
+  ]},
+  {id:'audit-first', name:'audit-first', state:'proposed', fork:'d2', cards:[
+    {id:'a1', date:'12 Dec', title:'Lead with a paid automation audit', state:'proposed',
+     why:'Two sources say SMBs buy a diagnosis before a bot.',
+     full:['Two sources say SMBs buy a diagnosis before a bot.','The audit checklist is already written.'],
+     ass:[['Buyers will pay €150 for an audit','untested']], alts:'—'},
+    {id:'a2', date:'18 Dec', title:'Cap the audit at two hours for €150', state:'proposed',
+     why:'Keeps the first sale small and fast.', full:['Keeps the first sale small and fast.'],
+     ass:[['Two hours covers the checklist','untested']], alts:'—'}
+  ]},
+  {id:'model-y', name:'model-y', state:'proposed', fork:'d3', cards:[
+    {id:'b2', date:'12 Dec', title:'Move client demos to model Y', state:'proposed',
+     why:'~30% cheaper on your two demo prompts.',
+     full:['Model Y is ~30% cheaper on your two demo prompts.','Same provider — no new account to manage.'],
+     ass:[['Quality holds on your demo tasks','untested']], alts:'Keep DeepSeek Flash'}
+  ]},
+  {id:'n8n-templates', name:'n8n-templates', state:'paused', fork:'d1', cards:[
+    {id:'p1', date:'5 Dec', title:'Resell n8n templates', state:'paused',
+     why:'Looked like quick cash; closed after 2 weeks, no buyer signal.',
+     full:['Looked like quick cash: template shop + Gumroad.','Closed after 2 weeks with no buyer signal.'],
+     ass:[['Buyers exist for template packs','challenged']], alts:'—'}
+  ]}
+];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function cardHTML(c){
+  return '<article class="card ' + (c.state==='paused'?'paused':c.state==='proposed'?'proposed':'') + '" data-id="' + c.id + '" onclick="this.classList.toggle(\'open\')">' +
+    '<div class="cd">' + c.date + (c.now ? '<span class="here">● you are here</span>' : '') + '</div>' +
+    '<h3>' + esc(c.title) + '</h3><p class="why">' + esc(c.why) + '</p>' +
+    '<div class="det">' +
+      '<h4>Why</h4><ul>' + c.full.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>' +
+      '<h4>Assumes</h4><ul style="list-style:none;padding-left:0">' + c.ass.map(a => '<li><span class="tag ' + (a[1]==='tested'?'ok':a[1]==='untested'?'':'bad') + '">' + a[1] + '</span> ' + esc(a[0]) + '</li>').join('') + '</ul>' +
+      '<h4>Not chosen</h4><div>' + esc(c.alts) + '</div>' +
+    '</div></article>';
+}
+document.getElementById('board').innerHTML = PATHS.map(p =>
+  '<section class="col ' + p.id + '">' +
+    '<div class="ch"><span class="pname">' + p.name + '</span><span class="stt ' + p.state + '">' + p.state + '</span>' +
+      (p.fork ? '<button class="forkbtn" onclick="highlight(\'' + p.fork + '\')">↳ fork of ' + p.fork + '</button>' : '') +
+    '</div>' +
+    p.cards.map(cardHTML).join('') +
+  '</section>'
+).join('');
+const F = [
+  {hot:true, text:'Model choice is beaten — model Y is ~30% cheaper on your two demo prompts.', sub:'targets d3 · high confidence', open:'b2'},
+  {hot:false, text:'“Clients accept a Telegram bot” is still untested after 6 weeks.', sub:'targets d2 · medium confidence', open:'d2'}
+];
+document.getElementById('chal').innerHTML = '<div class="ck">Challenger · 12 Dec</div>' + F.map(f =>
+  '<div class="cf ' + (f.hot ? '' : 'soft') + '"><span class="dot"></span><div><div class="t">' + f.text + '</div>' +
+  '<div class="sub">' + f.sub + '</div></div><button onclick="highlight(\'' + f.open + '\')">open ↗</button><button onclick="say(\'kept\')">keep</button><button onclick="say(\'dismissed\')">dismiss</button></div>'
+).join('');
+function highlight(id){
+  const el = document.querySelector('[data-id="' + id + '"]');
+  if (!el) return;
+  el.classList.add('open'); el.classList.add('flash');
+  el.scrollIntoView({block:'nearest', behavior:'smooth'});
+  setTimeout(() => el.classList.remove('flash'), 1500);
+}
+let tt; function say(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800);}
+</script>
+</body>
+</html>
