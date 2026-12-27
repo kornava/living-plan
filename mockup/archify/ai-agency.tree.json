@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "AI agency — earn quickly",
+    "subtitle": "Living plan · decision tree · 3 Nov → 21 Nov 2026 · reviewed 12 Dec 2026",
+    "locale": "en",
+    "output": "ai-agency-tree.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "direction": "right",
+    "nodeW": 240,
+    "nodeMaxW": 280
+  },
+  "nodes": [
+    {
+      "id": "intent",
+      "label": "AI agency — earn quickly",
+      "sublabel": "goal · first paying client in 3 months",
+      "detail": "The need: Make money quickly by selling AI work I can deliver on my own, with what I already run. Limits: solo · quick cash · low upfront cost · Hermes-first.",
+      "emphasis": true
+    },
+    {
+      "id": "d1",
+      "parent": "intent",
+      "label": "Sell AI chat-bots to local businesses",
+      "sublabel": "3 Nov · in force",
+      "detail": "Why: Easiest AI offer to explain in a first call. People around me run shops — direct access. Assumes: SMBs here will pay for a chat-bot (untested) · a bot can be delivered in under a week (tested).",
+      "emphasis": true
+    },
+    {
+      "id": "d2",
+      "parent": "d1",
+      "label": "Build the offer on Hermes",
+      "sublabel": "9 Nov · in force",
+      "detail": "Why: Already running 9 profiles — no new tool to maintain. Telegram is the front door I use daily. Assumes: Hermes can serve client-facing flows (untested) · clients accept talking to a Telegram bot (untested).",
+      "emphasis": true
+    },
+    {
+      "id": "d3",
+      "parent": "d2",
+      "label": "DeepSeek Flash as the default model",
+      "sublabel": "21 Nov · in force · you are here",
+      "detail": "Why: Cheapest — $0.15/$0.60 per 1M tokens off-peak. Fast enough for live demos. Assumes: quality is enough for client demos (tested) · pricing stays low (untested).",
+      "emphasis": true
+    },
+    {
+      "id": "b2",
+      "parent": "d3",
+      "label": "Move client demos to model Y",
+      "sublabel": "proposed 12 Dec · Challenger: ~30% cheaper demos",
+      "detail": "Re-opened by the Challenger, 12 Dec: model Y is ~30% cheaper on your two demo prompts. Same provider — no new account to manage. Assumes: quality holds on your demo tasks (untested). Evidence: benchmark · changelog."
+    },
+    {
+      "id": "x1",
+      "parent": "d3",
+      "label": "DeepSeek Pro",
+      "sublabel": "not chosen — ~5× the price",
+      "detail": "Not chosen 21 Nov: ~5× the cost of DeepSeek Flash for the same demo work. Re-open if Flash quality fails on a client task."
+    },
+    {
+      "id": "x2",
+      "parent": "d3",
+      "label": "GPT-class via API",
+      "sublabel": "not chosen — cost + lock-in",
+      "detail": "Not chosen 21 Nov: cost and provider lock-in. Re-open if a client requires a specific model."
+    },
+    {
+      "id": "here",
+      "parent": "d3",
+      "label": "you are here",
+      "sublabel": "21 Nov 2026",
+      "detail": "The path in force runs 3 Nov → 9 Nov → 21 Nov. Everything below it on the spur is a road not taken."
+    },
+    {
+      "id": "a1",
+      "parent": "d2",
+      "label": "Lead with a paid automation audit",
+      "sublabel": "proposed 12 Dec · fork of 2 · from the Challenger",
+      "detail": "Re-opened by the Challenger, 12 Dec: two sources say SMBs buy a diagnosis before a bot; the audit checklist is already written. Assumes: buyers will pay €150 for an audit (untested)."
+    },
+    {
+      "id": "a2",
+      "parent": "a1",
+      "label": "Cap the audit at two hours for €150",
+      "sublabel": "proposed 18 Dec · same branch",
+      "detail": "Why: keeps the first sale small and fast. Assumes: two hours covers the checklist (untested)."
+    },
+    {
+      "id": "x3",
+      "parent": "d2",
+      "label": "n8n cloud",
+      "sublabel": "not chosen — €20+/mo to keep",
+      "detail": "Not chosen 9 Nov: €20+/month to keep, plus an extra tool to maintain — Hermes profiles already do it for free."
+    },
+    {
+      "id": "x4",
+      "parent": "d2",
+      "label": "OpenAI Assistants",
+      "sublabel": "not chosen — provider lock-in",
+      "detail": "Not chosen 9 Nov: provider lock-in. Re-open only if a client requires it."
+    },
+    {
+      "id": "p1",
+      "parent": "d1",
+      "label": "Resell n8n templates",
+      "sublabel": "branch · stopped 5 Dec — no buyer signal in 2 weeks",
+      "detail": "Tried 5 Dec: template shop + Gumroad, looked like quick cash. Stopped 5 Dec — after two weeks, no buyer signal. Assumption challenged: buyers exist for template packs. Re-open on one real buyer signal."
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Challenger · 12 Dec — two openings",
+      "items": [
+        "model Y — ~30% cheaper on your two demo prompts (high confidence) → branch from 3",
+        "“clients accept a Telegram bot” — assumption untested after 6 weeks → test before building on it"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "How to read this tree",
+      "items": [
+        "The spine is the path in force: 3 Nov → 9 Nov → 21 Nov.",
+        "Every side node is a road not taken — its sublabel says why it stopped.",
+        "Proposed branches were re-opened by the Challenger: a new tool, price or signal changed the bet."
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "What would re-open a stopped branch",
+      "items": [
+        "Resell n8n templates — one real buyer signal.",
+        "DeepSeek Pro / GPT-class — a price move, or a client who requires it.",
+        "n8n cloud / OpenAI Assistants — only if Hermes hits a wall."
+      ]
+    }
+  ]
+}
