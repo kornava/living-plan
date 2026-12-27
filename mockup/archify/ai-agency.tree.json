@@ -67,13 +67,6 @@
       "detail": "Not chosen 21 Nov: cost and provider lock-in. Re-open if a client requires a specific model."
     },
     {
-      "id": "here",
-      "parent": "d3",
-      "label": "you are here",
-      "sublabel": "21 Nov 2026",
-      "detail": "The path in force runs 3 Nov → 9 Nov → 21 Nov. Everything below it on the spur is a road not taken."
-    },
-    {
       "id": "a1",
       "parent": "d2",
       "label": "Lead with a paid automation audit",
