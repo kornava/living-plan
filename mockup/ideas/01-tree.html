@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · The Tree — living plan</title>
+<style>
+  :root{--bg:#f5f7fa;--ink:#0f172a;--mut:#667085;--line:#e4e7ec;--mint:#e8faf0;--mintb:#3fbf7f;--amb:#fff6e3;--ambb:#e0a53a;--grayb:#d5d9e0}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45;font-size:13px}
+  .wrap{max-width:1360px;margin:0 auto;padding:26px 26px 46px}
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .kick{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  h1{font-size:24px;letter-spacing:-.015em;margin:5px 0 3px;font-weight:650}
+  .need{color:#475467;margin:0;font-size:13.5px;max-width:640px}
+  .meta{font-size:11.5px;color:var(--mut);margin-top:4px}
+  .meta b{font-weight:600;letter-spacing:.09em;text-transform:uppercase;font-size:10px;margin-right:4px}
+  .meta span{margin-right:14px}
+  .acts button{font:inherit;font-size:12px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;margin-left:6px}
+  .acts button:hover{border-color:#c9ced6;color:var(--ink)}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;margin-top:16px;align-items:start}
+  .canvasbox{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto;position:relative}
+  .canvas{position:relative;background-image:radial-gradient(#dfe3ea 1px,transparent 1px);background-size:22px 22px}
+  svg.edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  svg.edges path{fill:none;stroke:#b8c2d0;stroke-width:1.5}
+  svg.edges path.proposed{stroke:#e0a53a;stroke-dasharray:4 4}
+  svg.edges path.closed{stroke:#cfd5de}
+  .node{position:absolute;width:188px;text-align:left;background:#fff;border:1px solid var(--grayb);border-radius:11px;padding:8px 10px 8px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.04);transition:box-shadow .12s,transform .12s}
+  .node:hover{box-shadow:0 3px 10px rgba(16,24,40,.10)}
+  .node .t{display:block;font-weight:600;font-size:12.5px;line-height:1.28}
+  .node .s{display:block;font-size:10.5px;color:var(--mut);margin-top:2px;line-height:1.3}
+  .node.root{background:var(--ink);border-color:var(--ink);color:#fff}
+  .node.root .s{color:#9aa7bd}
+  .node.inforce{background:var(--mint);border-color:#79d3a4}
+  .node.inforce .s{color:#2d7a54}
+  .node.proposed{background:var(--amb);border-color:#e6c073;border-style:dashed}
+  .node.proposed .s{color:#8a6515}
+  .node.sel{outline:2px solid #4f46e5;outline-offset:2px}
+  aside{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;position:sticky;top:16px}
+  .pk{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+  aside h2{font-size:16px;line-height:1.3;margin:4px 0 2px;font-weight:650}
+  .pmeta{font-size:11px;color:var(--mut);margin-bottom:8px}
+  aside h4{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:11px 0 3px;font-weight:600}
+  aside p{margin:0;font-size:12.5px;color:#344054}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--mut)}
+  .chip.ok{color:#1a7f4d;border-color:#a7ddbf}
+  .chip.bad{color:#a23b3b;border-color:#e2b4b4}
+  .chal{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .chal .ck{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+  .chal ul{margin:4px 0 0;padding:0;list-style:none}
+  .chal li{font-size:12px;padding:4px 0;border-bottom:1px dashed var(--line);cursor:pointer;color:#344054}
+  .chal li:hover{color:var(--ink)}
+  .chal li:last-child{border-bottom:0}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--mut);margin-top:10px}
+  .lg{display:inline-flex;align-items:center;gap:5px}
+  .sw{width:10px;height:10px;border-radius:3px;display:inline-block;border:1px solid}
+  .sw.i{background:var(--mint);border-color:#79d3a4}
+  .sw.p{background:var(--amb);border-color:#e6c073;border-style:dashed}
+  .sw.c{background:#fff;border-color:var(--grayb)}
+  .foot{font-size:11px;color:var(--mut);margin-top:18px}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:8px 13px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+  #toast.on{opacity:1}
+  @media(max-width:1050px){.stage{grid-template-columns:1fr}aside{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div>
+      <div class="kick">Living plan · idea 01</div>
+      <h1>AI agency — earn quickly</h1>
+      <p class="need">Make money quickly by selling AI work I can deliver on my own, with what I already run.</p>
+      <div class="meta"><span><b>goal</b>first paying client in 3 months</span><span><b>limits</b>solo · quick cash · low upfront · Hermes-first</span><span><b>reviewed</b>12 Dec 2026</span></div>
+    </div>
+    <div class="acts">
+      <button onclick="say('Queued: the Challenger re-reads the plan')">↻ Re-challenge</button>
+      <button onclick="say('Opens PLANS/ai-agency.md')">.md</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="canvasbox">
+      <div class="canvas" id="canvas">
+        <svg class="edges" id="edges"></svg>
+      </div>
+    </div>
+    <aside>
+      <div class="pk">Selected node</div>
+      <h2 id="dt">—</h2>
+      <div class="pmeta" id="dm"></div>
+      <div id="dbody"></div>
+      <div class="chal">
+        <div class="ck">Challenger · 12 Dec</div>
+        <ul>
+          <li onclick="sel('b2')">⚡ model Y is ~30% cheaper on your two demo prompts</li>
+          <li onclick="sel('d2')">⚡ “clients accept a Telegram bot” still untested — 6 weeks</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="legend">
+    <span class="lg"><i class="sw i"></i>in force — the path you are on</span>
+    <span class="lg"><i class="sw p"></i>proposed — re-opened by the Challenger</span>
+    <span class="lg"><i class="sw c"></i>closed — not chosen, with the reason it stopped</span>
+  </div>
+  <p class="foot">Idea 01 — the decision tree, our own chrome. Click a node; every closed branch says why it stopped.</p>
+</div>
+<div id="toast"></div>
+<script>
+const N = [
+  {id:'intent', parent:null, label:'AI agency — earn quickly', sub:'goal · first paying client in 3 months', state:'root',
+   d:'The need: Make money quickly by selling AI work I can deliver on my own, with what I already run. Limits: solo · quick cash · low upfront cost · Hermes-first.'},
+  {id:'d1', parent:'intent', label:'Sell AI chat-bots to local businesses', sub:'3 Nov · in force', state:'inforce',
+   d:'Why: Easiest AI offer to explain in a first call. People around me run shops — direct access.<br><br><b>assumes</b> — SMBs here will pay for a chat-bot (untested) · a bot can be delivered in under a week (tested)<br><b>not chosen</b> — automation audits first · n8n template shop'},
+  {id:'d2', parent:'d1', label:'Build the offer on Hermes', sub:'9 Nov · in force', state:'inforce',
+   d:'Why: already running 9 profiles — no new tool to maintain. Telegram is the front door I use daily.<br><br><b>assumes</b> — Hermes can serve client-facing flows (untested) · clients accept talking to a Telegram bot (untested)<br><b>not chosen</b> — n8n cloud · OpenAI Assistants'},
+  {id:'d3', parent:'d2', label:'DeepSeek Flash as the default model', sub:'21 Nov · in force · you are here', state:'inforce',
+   d:'Why: cheapest — $0.15/$0.60 per 1M tokens off-peak. Fast enough for live demos.<br><br><b>assumes</b> — quality is enough for client demos (tested) · pricing stays low (untested)<br><b>not chosen</b> — DeepSeek Pro · GPT-class via API'},
+  {id:'b2', parent:'d3', label:'Move client demos to model Y', sub:'proposed 12 Dec · ~30% cheaper demos', state:'proposed',
+   d:'Re-opened by the Challenger 12 Dec: model Y is ~30% cheaper on your two demo prompts. Same provider — no new account.<br><br><b>assumes</b> — quality holds on your demo tasks (untested).<br><b>evidence</b> — benchmark · changelog'},
+  {id:'x1', parent:'d3', label:'DeepSeek Pro', sub:'not chosen — ~5× the price', state:'closed', d:'Not chosen 21 Nov: ~5× the cost for the same demo work. Re-open if Flash quality fails on a client task.'},
+  {id:'x2', parent:'d3', label:'GPT-class via API', sub:'not chosen — cost + lock-in', state:'closed', d:'Not chosen 21 Nov: cost and provider lock-in. Re-open only if a client requires a specific model.'},
+  {id:'a1', parent:'d2', label:'Lead with a paid automation audit', sub:'proposed 12 Dec · fork of 2 · Challenger', state:'proposed',
+   d:'Re-opened by the Challenger 12 Dec: two sources say SMBs buy a diagnosis before a bot; the audit checklist is already written.<br><br><b>assumes</b> — buyers will pay €150 for an audit (untested)'},
+  {id:'a2', parent:'a1', label:'Cap the audit at two hours for €150', sub:'proposed 18 Dec · same branch', state:'proposed',
+   d:'Keeps the first sale small and fast.<br><br><b>assumes</b> — two hours covers the checklist (untested)'},
+  {id:'x3', parent:'d2', label:'n8n cloud', sub:'not chosen — €20+/mo to keep', state:'closed', d:'Not chosen 9 Nov: €20+/month to keep, plus another tool to maintain — Hermes profiles already do it for free.'},
+  {id:'x4', parent:'d2', label:'OpenAI Assistants', sub:'not chosen — provider lock-in', state:'closed', d:'Not chosen 9 Nov: provider lock-in. Re-open only if a client requires it.'},
+  {id:'p1', parent:'d1', label:'Resell n8n templates', sub:'stopped 5 Dec — no buyer signal in 2 weeks', state:'closed',
+   d:'Tried 5 Dec: template shop + Gumroad, looked like quick cash. Stopped 5 Dec — after two weeks, no buyer signal. Assumption challenged: buyers exist for template packs. Re-open on one real buyer signal.'}
+];
+const byId = {}; N.forEach(n => byId[n.id] = n);
+const kids = {}; N.forEach(n => { if (n.parent) (kids[n.parent] = kids[n.parent] || []).push(n); });
+const XY = {}, rows = {n:0}, W = 188, XSTEP = 196, YSTEP = 78;
+function place(n, depth){
+  XY[n.id] = XY[n.id] || {};
+  XY[n.id].d = depth;
+  const c = kids[n.id] || [];
+  if (!c.length){ XY[n.id].y = rows.n++; }
+  else { c.forEach(k => place(k, depth + 1)); const ys = c.map(k => XY[k.id].y); XY[n.id].y = (Math.min(...ys) + Math.max(...ys)) / 2; }
+  XY[n.id].x = 22 + depth * XSTEP;
+}
+place(N[0], 0);
+const maxDepth = Math.max(...N.map(n => XY[n.id].d));
+const canvas = document.getElementById('canvas');
+canvas.style.width = (22 + maxDepth * XSTEP + W + 30) + 'px';
+canvas.style.height = (22 + rows.n * YSTEP + 20) + 'px';
+N.forEach(n => {
+  const b = document.createElement('button');
+  b.className = 'node ' + n.state; b.dataset.id = n.id;
+  b.style.left = XY[n.id].x + 'px'; b.style.top = (10 + XY[n.id].y * YSTEP) + 'px';
+  b.innerHTML = '<span class="t">' + n.label + '</span><span class="s">' + n.sub + '</span>';
+  b.addEventListener('click', () => sel(n.id));
+  canvas.appendChild(b);
+});
+function drawEdges(){
+  const svg = document.getElementById('edges');
+  const cr = canvas.getBoundingClientRect();
+  let html = '';
+  N.forEach(n => {
+    if (!n.parent) return;
+    const a = canvas.querySelector('[data-id="' + n.parent + '"]').getBoundingClientRect();
+    const b = canvas.querySelector('[data-id="' + n.id + '"]').getBoundingClientRect();
+    const x1 = a.right - cr.left, y1 = a.top - cr.top + a.height / 2;
+    const x2 = b.left - cr.left, y2 = b.top - cr.top + b.height / 2;
+    const mx = (x1 + x2) / 2;
+    html += '<path class="' + n.state + '" d="M' + x1 + ' ' + y1 + ' C ' + mx + ' ' + y1 + ', ' + mx + ' ' + y2 + ', ' + x2 + ' ' + y2 + '"/>';
+  });
+  svg.innerHTML = html;
+  svg.setAttribute('width', canvas.style.width); svg.setAttribute('height', canvas.style.height);
+}
+function sel(id){
+  document.querySelectorAll('.node').forEach(e => e.classList.toggle('sel', e.dataset.id === id));
+  const n = byId[id];
+  document.getElementById('dt').textContent = n.label;
+  document.getElementById('dm').textContent = n.sub;
+  document.getElementById('dbody').innerHTML = '<h4>Detail</h4><p>' + n.d + '</p>' +
+    (n.state === 'closed' ? '<h4>Status</h4><p>Closed — ' + n.sub + '</p>' : '') +
+    (n.state === 'proposed' ? '<h4>Status</h4><p>Proposed — not started.</p>' : '');
+}
+let tt; function say(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800);}
+window.addEventListener('resize', drawEdges);
+sel('d2');
+requestAnimationFrame(() => requestAnimationFrame(drawEdges));
+</script>
+</body>
+</html>

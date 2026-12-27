@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · What-if Bench — living plan</title>
+<style>
+  :root{--bg:#f6f4ef;--ink:#1c1b18;--mut:#7a766c;--line:#e3ded4;--acc:#b45309;--good:#1f7a4d}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;font-size:13.5px;line-height:1.5}
+  .wrap{max-width:1100px;margin:0 auto;padding:30px 26px 46px}
+  .kick{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  h1{font-size:24px;margin:5px 0 3px;font-weight:650;letter-spacing:-.01em}
+  .need{color:#5b584f;margin:0;font-size:13.5px}
+  .meta{font-size:11.5px;color:var(--mut);margin-top:3px}
+  .meta b{font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;margin-right:4px}
+  .meta span{margin-right:12px}
+  .bench{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+  .list h3, .sim .pk{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 6px;font-weight:600}
+  .item{display:flex;gap:9px;align-items:baseline;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;color:inherit}
+  .item:hover{background:rgba(0,0,0,.035)}
+  .item.sel{background:#fff;border-color:var(--line);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .dot2{width:8px;height:8px;border-radius:50%;flex:none;margin-top:6px}
+  .dot2.closed{background:#c3bdb0}
+  .dot2.proposed{background:var(--acc)}
+  .item .t{font-weight:600;font-size:13px}
+  .item .s{display:block;font-size:11px;color:var(--mut);margin-top:1px}
+  .sim{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px 18px;min-height:380px}
+  .sim h2{font-size:22px;line-height:1.3;font-weight:640;letter-spacing:-.01em;margin:4px 0 14px}
+  .sim h2 em{font-style:normal;color:var(--acc)}
+  .row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+  .row .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding-top:2px}
+  .verdict{display:flex;gap:10px;align-items:baseline;margin-top:12px;padding:10px 12px;background:#f8f3e9;border-radius:10px;font-size:13px}
+  .verdict b{font-weight:650}
+  .verdict .vd{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+  .sim .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .sim button{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+  .sim button:hover{border-color:#c9c2b2}
+  .sim button.cta{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .live{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line)}
+  .live .lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+  .live .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .live .chips button{font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid #e6c98f;background:#fff8ea;color:#6b4a12;cursor:pointer}
+  .foot{font-size:11px;color:var(--mut);margin-top:20px}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:8px 13px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+  #toast.on{opacity:1}
+  @media(max-width:860px){.bench{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">Living plan · idea 02</div>
+  <h1>AI agency — earn quickly</h1>
+  <p class="need">Make money quickly by selling AI work I can deliver on my own, with what I already run.</p>
+  <div class="meta"><span><b>goal</b>first paying client in 3 months</span><span><b>limits</b>solo · quick cash · low upfront · Hermes-first</span><span><b>reviewed</b>12 Dec 2026</span></div>
+
+  <div class="bench">
+    <nav class="list">
+      <h3>Roads not taken</h3>
+      <div id="list"></div>
+      <div class="live">
+        <div class="lbl">Live branches — proposed by the Challenger</div>
+        <div class="chips">
+          <button onclick="pick('a1')">＋ Paid automation audit</button>
+          <button onclick="pick('b2')">＋ Move demos to model Y</button>
+        </div>
+      </div>
+    </nav>
+    <section class="sim" id="sim"></section>
+  </div>
+
+  <p class="foot">Idea 02 — the what-if bench: every road not taken, what stopped it then, what changed since, and whether it would win today.</p>
+</div>
+<div id="toast"></div>
+<script>
+const ALT = {
+  p1:{q:'What if you had pushed the <em>n8n template shop</em> further?', state:'closed', when:'5 Dec',
+    then:'Looked like quick cash: a template shop + Gumroad. After two weeks: no buyer signal — stopped.',
+    changed:'No new signal has appeared. One real paid order would reopen it.',
+    verdict:'Still closed.', vd:'stopped',
+    note:'Watch: a real buyer signal.'},
+  x3:{q:'What if you had built the offer on <em>n8n cloud</em> instead of Hermes?', state:'closed', when:'9 Nov',
+    then:'€20+/month to keep — and one more tool to maintain. Not chosen.',
+    changed:'Price unchanged; Hermes already runs the same flows for free.',
+    verdict:'Still closed.', vd:'not chosen',
+    note:'Reopen only if Hermes hits a wall.'},
+  x4:{q:'What if you had built on <em>OpenAI Assistants</em>?', state:'closed', when:'9 Nov',
+    then:'Provider lock-in; no Telegram-native front door. Not chosen.',
+    changed:'Nothing changed — still requires a client who insists on OpenAI.',
+    verdict:'Still closed.', vd:'not chosen',
+    note:'Reopen if a client requires it.'},
+  x1:{q:'What if the demos ran on <em>DeepSeek Pro</em>?', state:'closed', when:'21 Nov',
+    then:'~5× the price of Flash for the same demo work. Not chosen.',
+    changed:'Flash quality was tested enough for demos — still holds.',
+    verdict:'Still closed.', vd:'not chosen',
+    note:'Reopen if Flash fails a client task.'},
+  x2:{q:'What if you had used a <em>GPT-class API</em>?', state:'closed', when:'21 Nov',
+    then:'Cost and provider lock-in. Not chosen.',
+    changed:'Nothing changed.',
+    verdict:'Still closed.', vd:'not chosen',
+    note:'Reopen only if a client requires a specific model.'},
+  a1:{q:'What if you open the <em>audit-first</em> branch?', state:'proposed', when:'12 Dec',
+    then:'Not a dead road — a proposal: two sources say SMBs buy a diagnosis before a bot; the audit checklist is already written.',
+    changed:'Assumes buyers will pay €150 for an audit (untested). Next test: offer it to three shops.',
+    verdict:'Live branch — the Challenger suggests trying it.', vd:'proposed',
+    note:'First step: a €150 audit, capped at two hours.'},
+  b2:{q:'What if the demos move to <em>model Y</em>?', state:'proposed', when:'12 Dec',
+    then:'Proposed by the Challenger: model Y is ~30% cheaper on your two demo prompts; same provider — no new account.',
+    changed:'Assumes quality holds on your demo tasks (untested). Evidence: benchmark · changelog.',
+    verdict:'Live branch — take it if quality holds.', vd:'proposed',
+    note:'First step: re-run your two demo prompts on model Y.'}
+};
+let cur = 'p1';
+function render(){
+  document.getElementById('list').innerHTML = Object.keys(ALT).map(id => {
+    const a = ALT[id], title = a.q.replace(/<[^>]+>/g, '').replace(/^What if /, '').replace(/\?$/, '');
+    return '<button class="item ' + (cur === id ? 'sel' : '') + '" onclick="pick(\'' + id + '\')">' +
+      '<span class="dot2 ' + a.state + '"></span><span><span class="t">' + title + '</span><span class="s">' + a.when + ' · ' + (a.state === 'closed' ? 'closed' : 'proposed') + '</span></span></button>';
+  }).join('');
+  const a = ALT[cur];
+  document.getElementById('sim').innerHTML =
+    '<div class="pk">What if</div>' +
+    '<h2>' + a.q + '</h2>' +
+    '<div class="row"><div class="k">Then · ' + a.when + '</div><div>' + a.then + '</div></div>' +
+    '<div class="row"><div class="k">Since then</div><div>' + a.changed + '</div></div>' +
+    '<div class="row"><div class="k">If today</div><div>' + a.note + '</div></div>' +
+    '<div class="verdict"><span class="vd">' + a.vd + '</span><b>' + a.verdict + '</b></div>' +
+    '<div class="acts">' +
+      (a.state === 'closed'
+        ? '<button class="cta" onclick="say(\'Re-open request queued for the Challenger\')">↻ Reopen this branch</button><button onclick="say(\'Kept the current path\')">Keep today’s path</button>'
+        : '<button class="cta" onclick="say(\'Branch opened — a new path starts from its fork\')">＋ Start this branch</button><button onclick="say(\'Not now\')">Not now</button>') +
+    '</div>';
+}
+function pick(id){ cur = id; render(); window.scrollTo({top:0, behavior:'smooth'}); }
+let tt; function say(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800);}
+render();
+</script>
+</body>
+</html>

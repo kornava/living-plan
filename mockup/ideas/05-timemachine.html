@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · The Time Machine — living plan</title>
+<style>
+  :root{--bg:#0f1218;--panel:#151b26;--ink:#e9edf4;--mut:#8792a6;--line:#232c3d;--acc:#f5a524;--mint:#34d399;--blue:#60a5fa}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.45}
+  .wrap{max-width:1080px;margin:0 auto;padding:30px 24px 50px}
+  .kick{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  h1{font-size:24px;margin:5px 0 3px;font-weight:650;letter-spacing:-.01em}
+  .need{color:var(--mut);margin:0;font-size:13px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 24px 18px;margin-top:18px}
+  .datebig{font-size:32px;font-weight:650;letter-spacing:-.02em}
+  .datesub{color:var(--mut);font-size:12.5px;margin-bottom:16px}
+  .trackwrap{position:relative;height:118px;margin:4px 2px 0}
+  .rail{position:absolute;left:0;right:0;top:56px;height:2px;background:#2b3649}
+  .railfill{position:absolute;left:0;top:56px;height:2px;background:linear-gradient(90deg,#3b4a63,var(--acc));width:0%}
+  .mdot{position:absolute;top:50px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);border:2px solid #0f1218;cursor:pointer}
+  .mdot.inforce{background:var(--acc)}
+  .mdot.proposed{background:var(--panel);border:2px dashed var(--acc)}
+  .mdot.stopped{background:#4a566a}
+  .mdot.review{background:var(--panel);border:2px solid var(--blue)}
+  .mlab{position:absolute;top:76px;transform:translateX(-50%);font-size:10.5px;color:var(--mut);white-space:nowrap;text-align:center}
+  .mlab b{display:block;color:var(--ink);font-weight:600;font-size:11px}
+  .pin{position:absolute;top:18px;transform:translateX(-50%);font-size:11px;color:var(--acc);white-space:nowrap;font-weight:600}
+  .pin:after{content:'';display:block;width:2px;height:26px;background:var(--acc);margin:2px auto 0}
+  input[type=range]{width:100%;margin:26px 0 0;accent-color:var(--acc);height:22px}
+  .jumps{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .jumps button{font:inherit;font-size:11.5px;color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+  .jumps button:hover{color:var(--ink);border-color:#3a475e}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:92px}
+  .stat .n{font-size:21px;font-weight:650}
+  .stat .l{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .evlist{list-style:none;margin:0;padding:0}
+  .evlist li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+  .evlist li .d{color:var(--mut);font-size:11px;padding-top:1px}
+  .evlist li.future{opacity:.32}
+  .evlist li.now .d{color:var(--acc)}
+  .evlist li.now{color:#fff}
+  .h4{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin:0 0 4px;font-weight:600}
+  .foot{font-size:11px;color:var(--mut);margin-top:18px}
+  @media(max-width:800px){.readout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">Living plan · idea 05 · the time machine</div>
+  <h1>AI agency — earn quickly</h1>
+  <p class="need">Make money quickly by selling AI work I can deliver on my own, with what I already run.</p>
+
+  <div class="card">
+    <div class="datebig" id="bigdate">12 Dec 2026</div>
+    <div class="datesub" id="subdate">the plan as it stood on this date — drag the time back</div>
+
+    <div class="trackwrap" id="track">
+      <div class="rail"></div><div class="railfill" id="fill"></div>
+      <div class="pin" id="pin">now</div>
+    </div>
+    <input type="range" id="scrub" min="0" max="53" value="39">
+    <div class="jumps" id="jumps"></div>
+  </div>
+
+  <div class="readout">
+    <div>
+      <div class="h4">State on this date</div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div>
+      <div class="h4">What had happened</div>
+      <ul class="evlist" id="evs"></ul>
+    </div>
+  </div>
+
+  <p class="foot">Idea 05 — the time machine: drag the clock back to any date and see exactly what you knew and what the plan was then.</p>
+</div>
+<script>
+const START = new Date(Date.UTC(2026, 10, 3)); // 3 Nov 2026
+const EV = [
+  {d:0, date:'3 Nov', t:'Intent stated — earn quickly with AI work I can deliver alone.', kind:'intent'},
+  {d:0, date:'3 Nov', t:'Decision 1 — Sell AI chat-bots to local businesses.', kind:'inforce'},
+  {d:6, date:'9 Nov', t:'Decision 2 — Build the offer on Hermes.', kind:'inforce'},
+  {d:18, date:'21 Nov', t:'Decision 3 — DeepSeek Flash as the default model (you are here).', kind:'inforce'},
+  {d:32, date:'5 Dec', t:'Branch stopped — Resell n8n templates: no buyer signal in 2 weeks.', kind:'stopped'},
+  {d:39, date:'12 Dec', t:'Challenger review — 2 findings: model Y cheaper; Telegram assumption untested.', kind:'review'},
+  {d:39, date:'12 Dec', t:'Proposals — Lead with a paid automation audit (fork d2) · Move demos to model Y (fork d3).', kind:'proposed'},
+  {d:45, date:'18 Dec', t:'Proposal refined — cap the audit at two hours for €150.', kind:'proposed'},
+  {d:53, date:'26 Dec', t:'Next Challenger review due.', kind:'review'}
+];
+const MARKS = [
+  {d:0, l:'3 Nov', b:'intent · d1', k:'inforce'},
+  {d:6, l:'9 Nov', b:'d2', k:'inforce'},
+  {d:18, l:'21 Nov', b:'d3', k:'inforce'},
+  {d:32, l:'5 Dec', b:'stopped', k:'stopped'},
+  {d:39, l:'12 Dec', b:'review · proposals', k:'review'},
+  {d:45, l:'18 Dec', b:'a2', k:'proposed'},
+  {d:53, l:'26 Dec', b:'next review', k:'review'}
+];
+const scrub = document.getElementById('scrub');
+function fmt(d){
+  const dt = new Date(START.getTime() + d * 86400000);
+  return dt.getUTCDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getUTCMonth()] + ' ' + dt.getUTCFullYear();
+}
+function render(){
+  const d = +scrub.value;
+  document.getElementById('bigdate').textContent = fmt(d);
+  document.getElementById('subdate').textContent = d === 39 ? 'the plan as reviewed by the Challenger' : 'the plan as it stood on this date — drag the time back';
+  document.getElementById('fill').style.width = (d / 53 * 100) + '%';
+  document.getElementById('pin').style.left = (d / 53 * 100) + '%';
+  document.getElementById('pin').textContent = fmt(d).replace(/ 2026/, '');
+  const track = document.getElementById('track');
+  // clear old marks (keep rail/fill/pin)
+  track.querySelectorAll('.mdot,.mlab').forEach(e => e.remove());
+  MARKS.forEach(m => {
+    const el = document.createElement('div'); el.className = 'mdot ' + m.k;
+    el.style.left = (m.d / 53 * 100) + '%'; el.title = m.l; el.onclick = () => { scrub.value = m.d; render(); };
+    track.appendChild(el);
+    const l = document.createElement('div'); l.className = 'mlab'; l.style.left = (m.d / 53 * 100) + '%';
+    l.innerHTML = '<b>' + m.l + '</b>' + m.b; track.appendChild(l);
+  });
+  const inforce = EV.filter(e => e.d <= d && e.kind === 'inforce').length;
+  const stopped = EV.filter(e => e.d <= d && e.kind === 'stopped').length;
+  const proposedEv = EV.filter(e => e.d <= d && e.kind === 'proposed');
+  document.getElementById('stats').innerHTML =
+    '<div class="stat"><div class="n">' + inforce + '</div><div class="l">in force</div></div>' +
+    '<div class="stat"><div class="n">' + stopped + '</div><div class="l">stopped</div></div>' +
+    '<div class="stat"><div class="n">' + (proposedEv.length ? (d >= 45 ? 2 : 1) : 0) + '</div><div class="l">proposed</div></div>' +
+    '<div class="stat"><div class="n">' + (d >= 39 ? 2 : 0) + '</div><div class="l">findings</div></div>';
+  document.getElementById('evs').innerHTML = EV.map(e =>
+    '<li class="' + (e.d > d ? 'future' : (e.d === d ? 'now' : '')) + '"><span class="d">' + e.date + '</span><span>' + e.t + '</span></li>'
+  ).join('');
+  document.getElementById('jumps').innerHTML = MARKS.map(m => '<button onclick="scrub.value=' + m.d + ';render()">' + m.l + '</button>').join('');
+}
+scrub.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>

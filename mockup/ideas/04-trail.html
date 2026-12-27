@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · The Trail — living plan</title>
+<style>
+  :root{--bg:#f6f2e8;--ink:#1c1b16;--mut:#7b7566;--line:#ddd4c3;--acc:#b45309}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;font-size:13.5px}
+  .wrap{max-width:1240px;margin:0 auto;padding:26px 24px 40px}
+  .kick{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  h1{font-size:23px;margin:5px 0 2px;font-weight:650;letter-spacing:-.01em}
+  .need{color:#5d584b;margin:0;font-size:13px}
+  .meta{font-size:11.5px;color:var(--mut);margin-top:3px}
+  .meta b{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-right:4px}
+  .meta span{margin-right:12px}
+  .stage{position:relative;margin-top:14px;background:#fbf8f0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  svg.map{display:block;width:100%;height:auto}
+  .map text{font-family:Inter,-apple-system,'Segoe UI',sans-serif}
+  .tlabel{font-size:13px;font-weight:600;fill:#1c1b16}
+  .tsub{font-size:10.5px;fill:#7b7566}
+  .bclabel{font-size:11.5px;fill:#6c6657}
+  .bplabel{font-size:11.5px;fill:#8a5a16}
+  .mk{cursor:pointer}
+  .mk:hover .tl{fill:#b45309}
+  .mk.sel .ring{opacity:1}
+  .ring{opacity:0;transition:opacity .12s}
+  .detailcard{position:absolute;right:14px;bottom:14px;width:340px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 14px 11px;box-shadow:0 6px 22px rgba(40,32,18,.08)}
+  .dk{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+  .detailcard h2{font-size:15.5px;margin:3px 0 2px;line-height:1.3;font-weight:650}
+  .dmeta{font-size:11px;color:var(--mut);margin-bottom:5px}
+  .detailcard p{margin:0;font-size:12px;color:#4a4538;line-height:1.45}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:12px;align-items:center}
+  .lg{display:inline-flex;align-items:center;gap:6px}
+  .sw{display:inline-block;width:16px;height:0;border-top:2.5px solid}
+  .sw.main{border-color:#1c1b16}
+  .sw.prop{border-color:var(--acc);border-top-style:dashed}
+  .sw.closed{border-color:#a99f8d;border-top-style:dotted}
+  .foot{font-size:11px;color:var(--mut);margin-top:14px}
+  @media(max-width:800px){.detailcard{position:static;width:auto;margin:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">Living plan · idea 04 · the trail</div>
+  <h1>AI agency — earn quickly</h1>
+  <p class="need">Make money quickly by selling AI work I can deliver on my own, with what I already run.</p>
+  <div class="meta"><span><b>goal</b>first paying client in 3 months</span><span><b>limits</b>solo · quick cash · low upfront · Hermes-first</span><span><b>reviewed</b>12 Dec 2026</span></div>
+
+  <div class="stage">
+    <svg class="map" viewBox="0 0 1240 680" id="map">
+      <!-- faint contours -->
+      <path d="M-20 180 C 200 120, 420 220, 640 150 C 860 80, 1080 140, 1260 90" fill="none" stroke="#efe8d8" stroke-width="1.5"/>
+      <path d="M-20 640 C 220 560, 480 660, 760 600 C 980 555, 1120 620, 1260 590" fill="none" stroke="#efe8d8" stroke-width="1.5"/>
+      <path d="M60 400 C 240 380, 380 260, 600 240 C 800 222, 1000 300, 1220 260" fill="none" stroke="#efe8d8" stroke-width="1.2"/>
+
+      <!-- the path in force -->
+      <path d="M60 570 C 130 545, 170 530, 240 505 C 320 475, 370 445, 440 400 C 520 360, 600 350, 690 330 C 750 318, 790 305, 830 300" fill="none" stroke="#1c1b16" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- branches: closed -->
+      <path d="M240 505 C 290 540, 320 590, 380 620" fill="none" stroke="#a99f8d" stroke-width="1.7" stroke-dasharray="2 5"/>
+      <path d="M440 400 C 480 450, 520 520, 585 560" fill="none" stroke="#a99f8d" stroke-width="1.7" stroke-dasharray="2 5"/>
+      <path d="M440 400 C 520 430, 600 480, 690 520" fill="none" stroke="#a99f8d" stroke-width="1.7" stroke-dasharray="2 5"/>
+      <path d="M690 330 C 760 370, 830 410, 900 430" fill="none" stroke="#a99f8d" stroke-width="1.7" stroke-dasharray="2 5"/>
+      <path d="M690 330 C 780 390, 880 450, 960 490" fill="none" stroke="#a99f8d" stroke-width="1.7" stroke-dasharray="2 5"/>
+
+      <!-- branches: proposed (re-opened) -->
+      <path d="M440 400 C 470 330, 510 280, 560 245" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+      <path d="M560 245 C 610 215, 650 185, 700 165" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+      <path d="M690 330 C 730 290, 780 230, 830 190" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+      <g id="marks"></g>
+    </svg>
+
+    <div class="detailcard" id="card"></div>
+  </div>
+
+  <div class="legend">
+    <span class="lg"><i class="sw main"></i>the path you are on</span>
+    <span class="lg"><i class="sw prop"></i>proposed — re-opened by the Challenger</span>
+    <span class="lg"><i class="sw closed"></i>closed — with the reason it stopped</span>
+    <span style="margin-left:auto">click any marker</span>
+  </div>
+  <p class="foot">Idea 04 — the trail: a map of where you walked, where you stopped, and the paths the Challenger wants to re-open.</p>
+</div>
+<script>
+const P = [
+  {id:'start', x:60, y:570, k:'start', title:'Start', sub:'3 Nov 2026', d:'The intent: earn quickly with AI work I can deliver on my own.'},
+  {id:'d1', x:240, y:505, k:'inforce', title:'Sell AI chat-bots to local businesses', sub:'3 Nov · in force', label:{tx:240, ty:488, anchor:'middle'},
+   d:'Why: easiest AI offer to explain in a first call. People around me run shops — direct access. Assumes: SMBs will pay for a chat-bot (untested) · a bot can be delivered in a week (tested).'},
+  {id:'d2', x:440, y:400, k:'inforce', title:'Build the offer on Hermes', sub:'9 Nov · in force', label:{tx:440, ty:382, anchor:'middle'},
+   d:'Why: already running 9 profiles — no new tool. Telegram is the front door I use daily. Assumes: Hermes serves client-facing flows (untested) · clients accept a Telegram bot (untested).'},
+  {id:'d3', x:690, y:330, k:'inforce', title:'DeepSeek Flash as the default model', sub:'21 Nov · in force', label:{tx:690, ty:312, anchor:'middle'},
+   d:'Why: cheapest — $0.15/$0.60 per 1M tokens off-peak. Fast enough for demos. Assumes: quality is enough for client demos (tested) · pricing stays low (untested).'},
+  {id:'here', x:830, y:300, k:'here', title:'You are here', sub:'21 Nov 2026', label:{tx:830, ty:278, anchor:'middle'},
+   d:'The path in force runs 3 Nov → 9 Nov → 21 Nov. The trail continues in front of you.'},
+
+  {id:'p1', x:380, y:620, k:'closed', title:'Resell n8n templates', sub:'stopped 5 Dec', label:{tx:394, ty:628, anchor:'start'},
+   d:'Stopped 5 Dec — two weeks of template shop + Gumroad, no buyer signal. Assumption challenged. Re-open on one real buyer signal.'},
+  {id:'x3', x:585, y:560, k:'closed', title:'n8n cloud', sub:'not chosen 9 Nov', label:{tx:599, ty:568, anchor:'start'},
+   d:'Not chosen — €20+/mo to keep plus one more tool to maintain.'},
+  {id:'x4', x:690, y:520, k:'closed', title:'OpenAI Assistants', sub:'not chosen 9 Nov', label:{tx:704, ty:528, anchor:'start'},
+   d:'Not chosen — provider lock-in.'},
+  {id:'x1', x:900, y:430, k:'closed', title:'DeepSeek Pro', sub:'not chosen 21 Nov', label:{tx:914, ty:438, anchor:'start'},
+   d:'Not chosen — ~5× the price of Flash for the same demo work.'},
+  {id:'x2', x:960, y:490, k:'closed', title:'GPT-class via API', sub:'not chosen 21 Nov', label:{tx:974, ty:498, anchor:'start'},
+   d:'Not chosen — cost and provider lock-in.'},
+
+  {id:'a1', x:560, y:245, k:'proposed', title:'Lead with a paid automation audit', sub:'proposed 12 Dec', label:{tx:560, ty:225, anchor:'middle'},
+   d:'Re-opened by the Challenger: two sources say SMBs buy a diagnosis before a bot. Assumes: buyers will pay €150 for an audit (untested).'},
+  {id:'a2', x:700, y:165, k:'proposed', title:'Cap the audit at two hours for €150', sub:'proposed 18 Dec', label:{tx:714, ty:158, anchor:'start'},
+   d:'Same branch — keeps the first sale small and fast. Assumes: two hours covers the checklist (untested).'},
+  {id:'b2', x:830, y:190, k:'proposed', title:'Move client demos to model Y', sub:'proposed 12 Dec', label:{tx:844, ty:182, anchor:'start'},
+   d:'Re-opened by the Challenger: model Y is ~30% cheaper on your two demo prompts. Assumes: quality holds on your demo tasks (untested).'}
+];
+const marks = document.getElementById('marks');
+let html = '';
+P.forEach(p => {
+  html += '<g class="mk" data-id="' + p.id + '" onclick="pick(\'' + p.id + '\')">';
+  html += '<circle class="ring" cx="' + p.x + '" cy="' + p.y + '" r="14" fill="none" stroke="#b45309" stroke-width="1.5"/>';
+  if (p.k === 'inforce') html += '<circle cx="' + p.x + '" cy="' + p.y + '" r="7" fill="#1c1b16" stroke="#fbf8f0" stroke-width="2"/>';
+  if (p.k === 'here') html += '<circle cx="' + p.x + '" cy="' + p.y + '" r="10" fill="none" stroke="#b45309" stroke-width="2.5"/><circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#b45309"/>';
+  if (p.k === 'start') html += '<circle cx="' + p.x + '" cy="' + p.y + '" r="6" fill="#1c1b16"/>';
+  if (p.k === 'proposed') html += '<circle cx="' + p.x + '" cy="' + p.y + '" r="7" fill="#fdf4e3" stroke="#b45309" stroke-width="2" stroke-dasharray="3 3"/>';
+  if (p.k === 'closed') html += '<circle cx="' + p.x + '" cy="' + p.y + '" r="7" fill="#f2ecdf" stroke="#a99f8d" stroke-width="1.5"/><path d="M' + (p.x-3) + ' ' + (p.y-3) + ' l6 6 M' + (p.x+3) + ' ' + (p.y-3) + ' l-6 6" stroke="#8d8371" stroke-width="1.6" stroke-linecap="round"/>';
+  if (p.label) {
+    const cls = p.k === 'proposed' ? 'bplabel' : (p.k === 'closed' ? 'bclabel' : 'tlabel');
+    html += '<text class="' + cls + '" x="' + p.label.tx + '" y="' + p.label.ty + '" text-anchor="' + p.label.anchor + '">' + p.title + '</text>';
+    html += '<text class="tsub" x="' + p.label.tx + '" y="' + (p.label.ty + (p.k === 'closed' ? 14 : 15)) + '" text-anchor="' + p.label.anchor + '">' + p.sub + '</text>';
+  } else if (p.k === 'start') {
+    html += '<text class="tsub" x="' + (p.x + 12) + '" y="' + (p.y + 4) + '">start · 3 Nov</text>';
+  }
+  html += '</g>';
+});
+marks.innerHTML = html;
+
+function pick(id){
+  document.querySelectorAll('.mk').forEach(g => g.classList.toggle('sel', g.dataset.id === id));
+  const p = P.find(x => x.id === id);
+  document.getElementById('card').innerHTML = '<div class="dk">' + p.sub + '</div><h2>' + p.title + '</h2><p>' + p.d + '</p>';
+}
+pick('d2');
+</script>
+</body>
+</html>

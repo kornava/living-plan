@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · The Control Room — living plan</title>
+<style>
+  :root{--bg:#f3f5f8;--panel:#fff;--ink:#101828;--mut:#667085;--line:#e4e7ec;--acc:#4f46e5;--amber:#b54708;--green:#067647}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.45}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 24px 44px}
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+  .kick{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  h1{font-size:24px;margin:4px 0 2px;font-weight:650;letter-spacing:-.01em}
+  .need{margin:0;color:var(--mut);font-size:13px}
+  .hd button{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+  .hd button:hover{border-color:#c9cfd7}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tile .l{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+  .tile .n{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+  .tile .s{font-size:11.5px;color:var(--mut);margin-top:1px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+  .pt{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:8px;font-weight:600}
+  .path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px}
+  .step{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}
+  .step .d{font-size:10.5px;color:var(--mut)}
+  .step.now{border-color:#a7b0f5;background:#f4f5ff}
+  .arrow{color:#c2c8d2}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;align-items:start}
+  .ch{border-top:1px solid var(--line);padding:9px 0}
+  .ch:first-of-type{border-top:0}
+  .ch .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:700}
+  .ch .t{font-size:13px;font-weight:600;margin-top:2px}
+  .ch .b{font-size:12px;color:#475467;margin-top:2px}
+  .ch .a{display:flex;gap:6px;margin-top:6px}
+  .ch button{font:inherit;font-size:11.5px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 8px;cursor:pointer}
+  .ch button:hover{border-color:#c5ccd6}
+  .closed{width:100%;border-collapse:collapse;font-size:12px}
+  .closed td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+  .closed tr:first-child td{border-top:0}
+  .closed .nm{font-weight:600}
+  .closed .rs{color:var(--mut)}
+  .closed .when{color:var(--mut);white-space:nowrap;font-size:11px}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#c5ccd6;margin-right:5px}
+  .dot.prop{background:var(--amber)}
+  .assrow{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .ass{flex:1 1 180px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:12px}
+  .ass .tag{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:0 6px;color:var(--mut);margin-right:5px}
+  .ass .tag.ok{color:var(--green);border-color:#a6d9bf}
+  .ass .tag.ut{color:var(--mut)}
+  .foot{font-size:11px;color:var(--mut);margin-top:14px}
+  @media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div>
+      <div class="kick">Living plan · idea 07 · control room</div>
+      <h1>AI agency — earn quickly</h1>
+      <p class="need">Make money quickly by selling AI work I can deliver on my own, with what I already run.</p>
+    </div>
+    <button onclick="say('Queued — the Challenger re-reads the plan')">↻ Re-challenge</button>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="l">Path</div><div class="n">3</div><div class="s">decisions in force · since 3 Nov</div></div>
+    <div class="tile"><div class="l">Open challenges</div><div class="n">2</div><div class="s">1 high · 1 medium</div></div>
+    <div class="tile"><div class="l">Branches</div><div class="n">6</div><div class="s">5 closed · 2 proposed · 1 stopped</div></div>
+    <div class="tile"><div class="l">Next review</div><div class="n">26 Dec</div><div class="s">last pass 12 Dec</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="pt">The path right now</div>
+    <div class="path">
+      <span class="step"><span class="d">3 Nov</span> Sell AI chat-bots to local businesses</span><span class="arrow">→</span>
+      <span class="step"><span class="d">9 Nov</span> Build the offer on Hermes</span><span class="arrow">→</span>
+      <span class="step now"><span class="d">21 Nov</span> DeepSeek Flash as the default model <b>● you are here</b></span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <div class="pt">Needs you · 2</div>
+      <div class="ch">
+        <div class="k">High · targets d3</div>
+        <div class="t">Model choice is beaten — move demos to model Y?</div>
+        <div class="b">Model Y is ~30% cheaper on your two demo prompts. Same provider — no new account.</div>
+        <div class="a"><button onclick="say('Re-opened a branch to model Y')">↻ Reopen branch</button><button onclick="say('Kept d3 — DeepSeek Flash')">Keep d3</button><button onclick="say('Snoozed 2 weeks')">Snooze</button></div>
+      </div>
+      <div class="ch">
+        <div class="k">Medium · targets d2</div>
+        <div class="t">“Clients accept a Telegram bot” is still untested — 6 weeks.</div>
+        <div class="b">It gates decision 2. No client has said yes or no to the Telegram front door.</div>
+        <div class="a"><button onclick="say('Test queued — ask 3 clients')">＋ Queue a test</button><button onclick="say('Kept untested')">Keep as is</button></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="pt">Closed doors — and why</div>
+      <table class="closed" id="closed"></table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="pt">Assumptions on the path · 5</div>
+    <div class="assrow">
+      <div class="ass"><span class="tag ok">tested</span>Quality is enough for client demos</div>
+      <div class="ass"><span class="tag ok">tested</span>A bot can be delivered in under a week</div>
+      <div class="ass"><span class="tag ut">untested</span>SMBs here will pay for a chat-bot</div>
+      <div class="ass"><span class="tag ut">untested</span>Hermes can serve client-facing flows</div>
+      <div class="ass"><span class="tag ut">untested</span>Clients accept a Telegram bot</div>
+    </div>
+  </div>
+
+  <p class="foot">Idea 07 — the control room: a glanceable status console — what is in force, what needs you, what is closed and why.</p>
+</div>
+<div id="toast" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#101828;color:#fff;font-size:12px;padding:8px 13px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
+<script>
+const CLOSED = [
+  ['Resell n8n templates', 'stopped 5 Dec', 'no buyer signal in 2 weeks'],
+  ['n8n cloud', 'not chosen 9 Nov', '€20+/mo to keep'],
+  ['OpenAI Assistants', 'not chosen 9 Nov', 'provider lock-in'],
+  ['DeepSeek Pro', 'not chosen 21 Nov', '~5× the price'],
+  ['GPT-class via API', 'not chosen 21 Nov', 'cost + lock-in']
+];
+document.getElementById('closed').innerHTML = CLOSED.map(r =>
+  '<tr><td class="when">' + r[1] + '</td><td><span class="nm">' + r[0] + '</span><div class="rs">' + r[2] + '</div></td></tr>'
+).join('');
+let tt; function say(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800);}
+</script>
+</body>
+</html>

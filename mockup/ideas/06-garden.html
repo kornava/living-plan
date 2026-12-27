@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · The Garden — living plan</title>
+<style>
+  :root{--bg:#f4f7f0;--paper:#fbfcf7;--ink:#1d2a1e;--mut:#6c7a6d;--line:#dfe6d8;--green:#2f5d3f;--amber:#b7791f}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;font-size:13px}
+  .wrap{max-width:1140px;margin:0 auto;padding:26px 24px 44px}
+  .kick{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  h1{font-size:23px;margin:5px 0 2px;font-weight:650;letter-spacing:-.01em}
+  .need{color:#53614f;margin:0;font-size:13px}
+  .meta{font-size:11.5px;color:var(--mut);margin-top:2px}
+  .meta b{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-right:4px}
+  .meta span{margin-right:12px}
+  .stage{position:relative;margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  svg.garden{display:block;width:100%;height:auto}
+  .garden text{font-family:Inter,-apple-system,'Segoe UI',sans-serif}
+  .gl{font-size:13px;font-weight:600;fill:#1d2a1e}
+  .gs{font-size:10.5px;fill:#7d8a7a}
+  .gp{fill:#8a6a20}
+  .gc{fill:#8a8375}
+  .mk{cursor:pointer}
+  .mk:hover .gl{fill:#b7791f}
+  .ring{opacity:0;transition:opacity .12s}
+  .mk.sel .ring{opacity:1}
+  .card{position:absolute;right:16px;bottom:16px;width:330px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 6px 22px rgba(30,45,30,.08)}
+  .card .k{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+  .card h2{font-size:15px;margin:3px 0 2px;font-weight:650;line-height:1.3}
+  .card .m{font-size:11px;color:var(--mut);margin-bottom:4px}
+  .card p{margin:0;font-size:12px;color:#42503f;line-height:1.45}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:10px;align-items:center}
+  .lg{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .dot.g{background:var(--green)}
+  .dot.a{border:1.5px dashed var(--amber);background:#f8ecd4}
+  .dot.c{background:#b3ac9e}
+  .foot{font-size:11px;color:var(--mut);margin-top:12px}
+  @media(max-width:820px){.card{position:static;width:auto;margin:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">Living plan · idea 06 · the garden</div>
+  <h1>AI agency — earn quickly</h1>
+  <p class="need">Make money quickly by selling AI work I can deliver on my own, with what I already run.</p>
+  <div class="meta"><span><b>goal</b>first paying client in 3 months</span><span><b>limits</b>solo · quick cash · low upfront · Hermes-first</span><span><b>reviewed</b>12 Dec 2026</span></div>
+
+  <div class="stage">
+    <svg class="garden" viewBox="0 0 1100 760" id="garden">
+      <!-- soil line -->
+      <path d="M70 716 C 260 706, 380 722, 520 716 C 680 708, 880 724, 1040 712" fill="none" stroke="#cdd6c2" stroke-width="2"/>
+      <!-- ground hatch -->
+      <g stroke="#dde5d5" stroke-width="1.5">
+        <path d="M120 726 l-8 10 M180 728 l-8 10 M250 726 l-8 10 M330 730 l-8 10 M420 729 l-8 10 M600 726 l-8 10 M690 730 l-8 10 M780 726 l-8 10 M860 730 l-8 10 M950 726 l-8 10"/>
+      </g>
+
+      <!-- the stem -->
+      <path d="M520 716 C 512 640, 528 560, 520 480 C 512 410, 528 350, 520 290 C 514 230, 524 180, 520 120" fill="none" stroke="#2f5d3f" stroke-width="3.5" stroke-linecap="round"/>
+
+      <!-- leaves on the stem -->
+      <g fill="#a9c9aa" opacity=".75">
+        <path d="M522 660 C 480 650, 460 620, 470 600 C 492 606, 512 628, 522 660 Z"/>
+        <path d="M518 520 C 558 512, 578 484, 568 464 C 546 470, 526 492, 518 520 Z"/>
+        <path d="M522 360 C 480 350, 462 320, 472 300 C 494 306, 514 328, 522 360 Z"/>
+        <path d="M518 220 C 556 214, 576 186, 566 166 C 546 172, 524 194, 518 220 Z"/>
+      </g>
+
+      <!-- stopped shoots (drooping) -->
+      <g fill="none" stroke="#b3ac9e" stroke-width="1.8" stroke-dasharray="3 4" stroke-linecap="round">
+        <path d="M520 600 C 430 618, 350 640, 270 648"/>
+        <path d="M520 450 C 430 452, 340 468, 258 478"/>
+        <path d="M520 450 C 440 430, 350 408, 258 398"/>
+        <path d="M520 300 C 430 310, 340 318, 258 322"/>
+        <path d="M520 300 C 440 270, 350 250, 258 240"/>
+      </g>
+
+      <!-- proposed shoots -->
+      <g fill="none" stroke="#b7791f" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round">
+        <path d="M520 450 C 600 440, 720 420, 800 402"/>
+        <path d="M800 402 C 840 372, 860 342, 880 318"/>
+        <path d="M520 300 C 600 280, 720 240, 800 214"/>
+      </g>
+
+      <g id="marks"></g>
+    </svg>
+    <div class="card" id="card"></div>
+  </div>
+
+  <div class="legend">
+    <span class="lg"><i class="dot g"></i>in force — the stem you grew</span>
+    <span class="lg"><i class="dot a"></i>proposed — a new bud the Challenger found</span>
+    <span class="lg"><i class="dot c"></i>stopped — a shoot that died, with the reason</span>
+    <span style="margin-left:auto">click a node</span>
+  </div>
+  <p class="foot">Idea 06 — the garden: the plan as something alive. It grows from the intent; cut shoots stay visible, with the reason written beside them.</p>
+</div>
+<script>
+const P = [
+  {id:'d1', x:520, y:600, k:'inforce', t:'Sell AI chat-bots to local businesses', s:'3 Nov · in force', lx:552, ly:596, a:'start',
+   d:'Why: easiest AI offer to explain in a first call. People around me run shops — direct access. Assumes: SMBs will pay for a chat-bot (untested) · a bot can be delivered in a week (tested).'},
+  {id:'d2', x:520, y:450, k:'inforce', t:'Build the offer on Hermes', s:'9 Nov · in force', lx:552, ly:446, a:'start',
+   d:'Why: already running 9 profiles — no new tool. Telegram is the front door I use daily. Assumes: Hermes serves client-facing flows (untested) · clients accept a Telegram bot (untested).'},
+  {id:'d3', x:520, y:300, k:'inforce', t:'DeepSeek Flash as the default model', s:'21 Nov · in force', lx:552, ly:296, a:'start',
+   d:'Why: cheapest — $0.15/$0.60 per 1M tokens off-peak. Fast enough for live demos. Assumes: quality is enough (tested) · pricing stays low (untested).'},
+  {id:'here', x:520, y:120, k:'here', t:'you are here', s:'21 Nov 2026', lx:552, ly:116, a:'start',
+   d:'The top of the stem: the path in force. New buds appear from here when the Challenger finds an opening.'},
+
+  {id:'p1', x:270, y:648, k:'closed', t:'Resell n8n templates', s:'stopped 5 Dec · no buyer signal in 2 wks', lx:252, ly:642, a:'end',
+   d:'Tried 5 Dec: template shop + Gumroad. After two weeks, no buyer signal — stopped. Re-open on one real buyer signal.'},
+  {id:'x3', x:258, y:478, k:'closed', t:'n8n cloud', s:'not chosen · €20+/mo', lx:240, ly:472, a:'end', d:'Not chosen — €20+/mo to keep plus one more tool.'},
+  {id:'x4', x:258, y:398, k:'closed', t:'OpenAI Assistants', s:'not chosen · lock-in', lx:240, ly:392, a:'end', d:'Not chosen — provider lock-in.'},
+  {id:'x1', x:258, y:322, k:'closed', t:'DeepSeek Pro', s:'not chosen · ~5× the price', lx:240, ly:316, a:'end', d:'Not chosen — ~5× the price of Flash.'},
+  {id:'x2', x:258, y:240, k:'closed', t:'GPT-class via API', s:'not chosen · cost + lock-in', lx:240, ly:234, a:'end', d:'Not chosen — cost and provider lock-in.'},
+
+  {id:'a1', x:800, y:402, k:'proposed', t:'Lead with a paid automation audit', s:'proposed 12 Dec · fork of 2', lx:832, ly:398, a:'start',
+   d:'Re-opened by the Challenger: two sources say SMBs buy a diagnosis before a bot. Assumes: buyers will pay €150 (untested).'},
+  {id:'a2', x:880, y:318, k:'proposed', t:'Cap the audit at 2 hours', s:'proposed 18 Dec · €150', lx:912, ly:314, a:'start',
+   d:'Same branch — keeps the first sale small and fast. Assumes: two hours covers the checklist (untested).'},
+  {id:'b2', x:800, y:214, k:'proposed', t:'Move client demos to model Y', s:'proposed 12 Dec · fork of 3', lx:832, ly:210, a:'start',
+   d:'Re-opened by the Challenger: model Y is ~30% cheaper on your two demo prompts. Assumes: quality holds (untested).'}
+];
+let h = '';
+P.forEach(p => {
+  h += '<g class="mk" data-id="' + p.id + '" onclick="pick(\'' + p.id + '\')">';
+  h += '<circle class="ring" cx="' + p.x + '" cy="' + p.y + '" r="15" fill="none" stroke="#b7791f" stroke-width="1.4"/>';
+  if (p.k === 'inforce') h += '<circle cx="' + p.x + '" cy="' + p.y + '" r="8" fill="#2f5d3f"/><circle cx="' + p.x + '" cy="' + p.y + '" r="3" fill="#fbfcf7"/>';
+  if (p.k === 'here') h += '<circle cx="' + p.x + '" cy="' + p.y + '" r="10" fill="none" stroke="#2f5d3f" stroke-width="2.4"/><circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#2f5d3f"/>';
+  if (p.k === 'proposed') h += '<circle cx="' + p.x + '" cy="' + p.y + '" r="8" fill="#fbf4e3" stroke="#b7791f" stroke-width="2" stroke-dasharray="3 3"/>';
+  if (p.k === 'closed') h += '<circle cx="' + p.x + '" cy="' + p.y + '" r="7" fill="#eeebe2" stroke="#b3ac9e" stroke-width="1.5"/><path d="M' + (p.x-3) + ' ' + (p.y-3) + ' l6 6 M' + (p.x+3) + ' ' + (p.y-3) + ' l-6 6" stroke="#8d8371" stroke-width="1.5" stroke-linecap="round"/>';
+  const cls = p.k === 'proposed' ? 'gl gp' : (p.k === 'closed' ? 'gl gc' : 'gl');
+  h += '<text class="' + cls + '" x="' + p.lx + '" y="' + p.ly + '" text-anchor="' + p.a + '">' + p.t + '</text>';
+  h += '<text class="gs" x="' + p.lx + '" y="' + (p.ly + 15) + '" text-anchor="' + p.a + '">' + p.s + '</text>';
+  h += '</g>';
+});
+h += '<text class="gs" x="520" y="742" text-anchor="middle">root — the intent: earn quickly with AI work I can deliver alone</text>';
+document.getElementById('marks').innerHTML = h;
+function pick(id){
+  document.querySelectorAll('.mk').forEach(g => g.classList.toggle('sel', g.dataset.id === id));
+  const p = P.find(x => x.id === id);
+  document.getElementById('card').innerHTML = '<div class="k">' + p.s + '</div><h2>' + p.t + '</h2><p>' + p.d + '</p>';
+}
+pick('d2');
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Challenger’s Desk — living plan</title>
+<style>
+  :root{--bg:#f3f0e9;--paper:#fffdf8;--ink:#1e1c17;--mut:#7b7568;--line:#e2dccf;--acc:#b45309;--hi:#9b2c2c}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:34px 24px 60px}
+  .top{display:flex;justify-content:space-between;align-items:baseline}
+  .kick{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  h1{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:600;font-size:30px;letter-spacing:-.01em;margin:6px 0 4px}
+  .intro{color:var(--mut);font-size:13px;margin:0 0 20px}
+  .intro b{color:var(--ink);font-weight:600}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(30,28,23,.04);transition:opacity .25s,transform .25s}
+  .card.resolved{opacity:.55;transform:scale(.995)}
+  .ck{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+  .ck .badge{font-weight:700;color:var(--hi)}
+  .ck .badge.med{color:var(--acc)}
+  .q{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:22px;line-height:1.25;font-weight:600;margin:6px 0 6px;letter-spacing:-.01em}
+  .body{color:#4a463c;margin:0 0 8px;font-size:13.5px}
+  .ev{font-size:11.5px;color:var(--mut);margin:0 0 10px}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .acts button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:transparent;border-radius:9px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+  .acts button:hover{border-color:#c9c1b0;background:#fff}
+  .acts button.go{background:var(--ink);border-color:var(--ink);color:#fff}
+  .acts button.quiet{color:var(--mut);border-color:transparent}
+  .acts button.quiet:hover{background:rgba(0,0,0,.04)}
+  .resolved-label{display:none;font-size:12px;color:var(--mut)}
+  .card.resolved .acts{display:none}
+  .card.resolved .resolved-label{display:block}
+  .resolved-label button{font:inherit;font-size:12px;color:var(--acc);background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
+  .quiet{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+  .quiet .qt{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+  .quiet ul{margin:0;padding:0;list-style:none;font-size:12.5px;color:var(--mut)}
+  .quiet li{padding:3px 0}
+  .foot{font-size:11px;color:var(--mut);margin-top:22px}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:8px 13px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+  #toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="kick">Living plan · idea 03 · Challenger’s desk</div>
+    <button class="ck" style="border:0;background:none;cursor:pointer;font:inherit" onclick="say('Nothing new to show — back to the desk')">plan · AI agency — earn quickly</button>
+  </div>
+  <h1>Two things to look at</h1>
+  <p class="intro">The <b>Challenger</b> re-read the plan on <b>12 Dec</b>. Everything else was quiet — nothing to do.</p>
+
+  <article class="card" id="c1">
+    <div class="ck"><span class="badge">High</span><span>targets decision 3 · model choice</span><span>· 12 Dec</span></div>
+    <h2 class="q">Your model choice is beaten. Move the demos to model Y?</h2>
+    <p class="body">Model Y is ~30% cheaper on your two demo prompts — same provider, no new account to manage. DeepSeek Flash is what you picked on 21 Nov.</p>
+    <p class="ev">evidence: benchmark · changelog · confidence high</p>
+    <div class="acts">
+      <button class="go" onclick="resolve('c1','reopened a branch to model Y')">↻ Reopen branch → model Y</button>
+      <button onclick="resolve('c1','kept decision 3 — DeepSeek Flash')">Keep DeepSeek Flash</button>
+      <button class="quiet" onclick="resolve('c1','snoozed until next review')">Snooze 2 weeks</button>
+    </div>
+    <div class="resolved-label">✓ <span id="c1l"></span> · <button onclick="undo('c1')">undo</button></div>
+  </article>
+
+  <article class="card" id="c2">
+    <div class="ck"><span class="badge med">Medium</span><span>targets decision 2 · assumption</span><span>· 6 weeks old</span></div>
+    <h2 class="q">“Clients accept a Telegram bot” is still untested. Ask three.</h2>
+    <p class="body">It gates decision 2 (build the offer on Hermes). Six weeks in, no client has said yes or no to a Telegram front door.</p>
+    <p class="ev">evidence: 0 buyer conversations · confidence medium</p>
+    <div class="acts">
+      <button class="go" onclick="resolve('c2','test queued — ask 3 clients about a Telegram bot')">＋ Queue a test</button>
+      <button onclick="resolve('c2','assumption kept untested')">Keep it as is</button>
+      <button class="quiet" onclick="resolve('c2','dismissed for now')">Dismiss</button>
+    </div>
+    <div class="resolved-label">✓ <span id="c2l"></span> · <button onclick="undo('c2')">undo</button></div>
+  </article>
+
+  <div class="quiet">
+    <div class="qt">Quiet checks this week</div>
+    <ul>
+      <li>n8n templates — no buyer signal (stopped 5 Dec)</li>
+      <li>n8n cloud price — unchanged (€20+/mo)</li>
+      <li>DeepSeek pricing — flat</li>
+    </ul>
+  </div>
+
+  <p class="foot">Idea 03 — the Challenger’s desk: the plan is mostly a quiet list, and the Challenger speaks only when something could change a decision.</p>
+</div>
+<div id="toast"></div>
+<script>
+const lbl = {c1:'c1l', c2:'c2l'};
+function resolve(id, text){
+  document.getElementById(id).classList.add('resolved');
+  document.getElementById(lbl[id]).textContent = text;
+  say('Noted: ' + text);
+}
+function undo(id){ document.getElementById(id).classList.remove('resolved'); }
+let tt; function say(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800);}
+</script>
+</body>
+</html>
