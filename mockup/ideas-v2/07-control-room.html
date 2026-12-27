@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agency — the desk</title>
+<style>
+  :root{--bg:#f3f5f8;--panel:#fff;--ink:#101828;--mut:#667085;--line:#e4e7ec;--amber:#b54708;--green:#067647}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,'Segoe UI',sans-serif;font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:26px 22px 46px}
+  h1{font-size:23px;margin:0 0 2px;font-weight:650;letter-spacing:-.01em}
+  .need{margin:0;color:var(--mut);font-size:13px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .tile .l{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+  .tile .n{font-size:21px;font-weight:700;letter-spacing:-.02em}
+  .tile .s{font-size:11px;color:var(--mut)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:12px}
+  .pt{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:6px;font-weight:600}
+  .vstep{display:grid;grid-template-columns:64px 1fr;gap:8px;position:relative;padding:7px 0 7px 0}
+  .vstep .d{font-size:11px;color:var(--mut);padding-top:2px}
+  .vstep .t{font-size:13.5px;font-weight:600}
+  .vstep.now .t{color:var(--amber)}
+  .vstep .s{font-size:11px;color:var(--mut)}
+  .rail{margin-left:86px;border-left:2px solid var(--line);height:10px}
+  .ch{border-top:1px solid var(--line);padding:9px 0}
+  .ch:first-of-type{border-top:0;padding-top:0}
+  .ch .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:700}
+  .ch .t{font-size:13px;font-weight:600;margin-top:2px}
+  .ch .b{font-size:12px;color:#475467;margin-top:2px}
+  .ch .a{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+  .ch button{font:inherit;font-size:11.5px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 8px;cursor:pointer}
+  .ch button:hover{border-color:#c5ccd6}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .closed{width:100%;border-collapse:collapse;font-size:12px}
+  .closed td{padding:5px 3px;border-top:1px solid var(--line);vertical-align:top}
+  .closed tr:first-child td{border-top:0}
+  .closed .nm{font-weight:600}
+  .closed .rs{color:var(--mut)}
+  .closed .when{color:var(--mut);white-space:nowrap;font-size:10.5px}
+  .assrow{display:flex;flex-direction:column;gap:5px}
+  .ass{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px}
+  .ass .tag{font-size:9.5px;border:1px solid var(--line);border-radius:999px;padding:0 5px;color:var(--mut);margin-right:5px}
+  .ass .tag.ok{color:var(--green);border-color:#a6d9bf}
+  .foot{font-size:11px;color:var(--mut);margin-top:14px}
+  @media(max-width:800px){.tiles{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI agency — earn quickly</h1>
+  <p class="need">Make money fast selling AI work I can deliver alone. First client inside 3 months. Solo, cheap, using what I already run.</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="l">On the path</div><div class="n">3</div><div class="s">since 3 Nov</div></div>
+    <div class="tile"><div class="l">Needs you</div><div class="n">2</div><div class="s">1 high · 1 medium</div></div>
+    <div class="tile"><div class="l">Closed</div><div class="n">5</div><div class="s">1 stopped · 4 not chosen</div></div>
+    <div class="tile"><div class="l">Next review</div><div class="n">26 Dec</div><div class="s">last 12 Dec</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="pt">The path right now — top to bottom</div>
+    <div class="vstep"><span class="d">3 Nov</span><span><div class="t">Sell AI chat-bots to local businesses</div></span></div>
+    <div class="rail"></div>
+    <div class="vstep"><span class="d">9 Nov</span><span><div class="t">Build the offer on Hermes</div></span></div>
+    <div class="rail"></div>
+    <div class="vstep now"><span class="d">21 Nov</span><span><div class="t">DeepSeek Flash as the default model — you are here</div></span></div>
+  </div>
+
+  <div class="panel">
+    <div class="pt">Needs you · 2</div>
+    <div class="ch">
+      <div class="k">High · decision 3</div>
+      <div class="t">Model Y is ~30% cheaper on your demos. Switch?</div>
+      <div class="b">Same provider, no new account. You picked DeepSeek Flash on 21 Nov.</div>
+      <div class="a"><button onclick="say('Branch opened — demos on model Y')">Switch demos to Y</button><button onclick="say('Kept DeepSeek Flash')">Keep Flash</button><button onclick="say('Snoozed')">Later</button></div>
+    </div>
+    <div class="ch">
+      <div class="k">Medium · decision 2</div>
+      <div class="t">Nobody has answered the Telegram question yet.</div>
+      <div class="b">“Will clients accept a bot on Telegram?” — six weeks, no client asked.</div>
+      <div class="a"><button onclick="say('Test queued — ask three clients')">Ask three clients</button><button onclick="say('Left open')">Leave it</button></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <div class="pt">Closed — and why</div>
+      <table class="closed" id="closed"></table>
+    </div>
+    <div class="panel">
+      <div class="pt">Assumptions on the path</div>
+      <div class="assrow">
+        <div class="ass"><span class="tag ok">tested</span>Quality is enough for demos</div>
+        <div class="ass"><span class="tag ok">tested</span>A bot ships in under a week</div>
+        <div class="ass"><span class="tag">untested</span>SMBs will pay for a chat-bot</div>
+        <div class="ass"><span class="tag">untested</span>Hermes can serve client-facing work</div>
+        <div class="ass"><span class="tag">untested</span>Clients accept a Telegram bot</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">One page. The path on top, what needs you next, and everything closed with its reason.</p>
+</div>
+<div id="toast" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#101828;color:#fff;font-size:12px;padding:7px 12px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
+<script>
+const CLOSED = [
+  ['Resell n8n templates', 'stopped 5 Dec', 'two weeks, no buyer'],
+  ['n8n cloud', 'not chosen 9 Nov', '€20+/mo, extra tool'],
+  ['OpenAI Assistants', 'not chosen 9 Nov', 'lock-in'],
+  ['DeepSeek Pro', 'not chosen 21 Nov', '≈5× the price'],
+  ['GPT-class via API', 'not chosen 21 Nov', 'cost + lock-in']
+];
+document.getElementById('closed').innerHTML = CLOSED.map(r =>
+  '<tr><td class="when">' + r[1] + '</td><td><span class="nm">' + r[0] + '</span><div class="rs">' + r[2] + '</div></td></tr>'
+).join('');
+let tt; function say(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800);}
+</script>
+</body>
+</html>

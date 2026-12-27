@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agency — roads not taken</title>
+<style>
+  :root{--bg:#f6f4ef;--ink:#1b1a17;--mut:#78736a;--line:#e0dbd0;--acc:#b45309}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,'Segoe UI',sans-serif;font-size:13.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:30px 22px 60px}
+  h1{font-size:24px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+  .need{margin:0 0 26px;color:var(--mut);font-size:13.5px}
+  .h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:26px 0 6px}
+  details{border-top:1px solid var(--line)}
+  details summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:13px 2px}
+  details summary::-webkit-details-marker{display:none}
+  details summary .nm{font-size:16px;font-weight:600}
+  details summary .st{margin-left:auto;font-size:11px;color:var(--mut);white-space:nowrap}
+  details summary .dot{width:8px;height:8px;border-radius:50%;background:#c5bfb1;flex:none;margin-top:5px}
+  details.open summary .dot{}
+  details[open] summary .nm{color:var(--acc)}
+  .in{padding:0 2px 16px 18px;max-width:620px}
+  .in p{margin:0 0 8px;font-size:13.5px;color:#3e3a32}
+  .in p b{font-weight:600;color:var(--mut);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+  .in button{font:inherit;font-size:12.5px;border:1px solid #d5ccb8;background:#fff;border-radius:8px;padding:5px 11px;cursor:pointer}
+  .in button:hover{border-color:var(--acc);color:var(--acc)}
+  .open-item summary .dot{background:var(--acc)}
+  .foot{font-size:11.5px;color:var(--mut);margin-top:26px}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:7px 12px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+  #toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI agency — earn quickly</h1>
+  <p class="need">Make money fast selling AI work I can deliver alone. First client inside 3 months. Solo, cheap, using what I already run.</p>
+
+  <div class="h">Closed — and why</div>
+
+  <details open>
+    <summary><span class="dot"></span><span class="nm">Resell n8n templates</span><span class="st">stopped 5 Dec</span></summary>
+    <div class="in">
+      <p><b>Stopped</b>Two weeks of template shop + Gumroad. No buyer, so I closed it.</p>
+      <p><b>Since</b>Nothing new. One paid order would be enough to re-open it.</p>
+      <button onclick="say('Re-open queued')">Re-open this</button>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="dot"></span><span class="nm">n8n cloud</span><span class="st">not chosen 9 Nov</span></summary>
+    <div class="in">
+      <p><b>Why not</b>€20+/mo to keep, and one more tool to run.</p>
+      <p><b>Since</b>Price unchanged. Hermes profiles already do the same for free.</p>
+      <button onclick="say('Marked for re-check')">Re-check later</button>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="dot"></span><span class="nm">OpenAI Assistants</span><span class="st">not chosen 9 Nov</span></summary>
+    <div class="in">
+      <p><b>Why not</b>Lock-in. The whole offer would hang off one provider.</p>
+      <p><b>Since</b>Same. Only if a client insists on OpenAI.</p>
+      <button onclick="say('Marked for re-check')">Re-check later</button>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="dot"></span><span class="nm">DeepSeek Pro</span><span class="st">not chosen 21 Nov</span></summary>
+    <div class="in">
+      <p><b>Why not</b>About 5× the price of Flash for the same demo work.</p>
+      <p><b>Since</b>Flash still holds up on the demos. If it starts failing a client task, this is where to go.</p>
+      <button onclick="say('Marked for re-check')">Re-check later</button>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="dot"></span><span class="nm">GPT-class via API</span><span class="st">not chosen 21 Nov</span></summary>
+    <div class="in">
+      <p><b>Why not</b>Cost and lock-in.</p>
+      <p><b>Since</b>Unchanged. Only if a client asks for a specific model.</p>
+      <button onclick="say('Marked for re-check')">Re-check later</button>
+    </div>
+  </details>
+
+  <div class="h">Still open — what the Challenger put back on the table</div>
+
+  <details class="open-item">
+    <summary><span class="dot"></span><span class="nm">Lead with a paid automation audit</span><span class="st">proposed 12 Dec</span></summary>
+    <div class="in">
+      <p><b>Why</b>Two sources say SMBs buy a diagnosis before a bot. The checklist is already written.</p>
+      <p><b>Untested</b>Will buyers pay €150 for an audit?</p>
+      <button onclick="say('Branch opened — first step: an audit at €150')">Start this branch</button>
+    </div>
+  </details>
+
+  <details class="open-item">
+    <summary><span class="dot"></span><span class="nm">Move client demos to model Y</span><span class="st">proposed 12 Dec</span></summary>
+    <div class="in">
+      <p><b>Why</b>Model Y is ~30% cheaper on your two demo prompts. Same provider, no new account.</p>
+      <p><b>Untested</b>Does quality hold on your demos?</p>
+      <button onclick="say('Branch opened — re-run the two demos on model Y')">Start this branch</button>
+    </div>
+  </details>
+
+  <p class="foot">Click a row to open it. Everything closed stays here with its reason.</p>
+</div>
+<div id="toast"></div>
+<script>
+let tt; function say(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800);}
+</script>
+</body>
+</html>

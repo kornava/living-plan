@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agency — the tree</title>
+<style>
+  :root{--bg:#f5f6f8;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--acc:#b45309}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13px;line-height:1.4;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1340px;margin:0 auto;padding:26px 22px 44px}
+  h1{font-size:22px;font-weight:650;letter-spacing:-.01em;margin:0}
+  .need{color:var(--mut);margin:3px 0 0;font-size:13px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .top button{font:inherit;font-size:12px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+  .top button:hover{color:var(--ink)}
+  .canvasbox{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto}
+  .canvas{position:relative;background-image:radial-gradient(#e3e7ee 1px,transparent 1px);background-size:22px 22px}
+  svg.edges{position:absolute;left:0;top:0;pointer-events:none}
+  svg.edges path{fill:none;stroke-width:1.5}
+  svg.edges path.inforce{stroke:#9fb0c4}
+  svg.edges path.proposed{stroke:#d8a54a;stroke-dasharray:4 4}
+  svg.edges path.closed{stroke:#cfd5dd}
+  .node{position:absolute;width:160px;text-align:left;background:#fff;border:1px solid #d6dae2;border-radius:10px;padding:7px 9px;cursor:pointer;font:inherit;color:var(--ink);transition:box-shadow .12s}
+  .node:hover{box-shadow:0 3px 10px rgba(17,24,39,.09)}
+  .node .t{display:block;font-size:12px;font-weight:600;line-height:1.25}
+  .node .s{display:block;font-size:10px;color:var(--mut);margin-top:2px}
+  .node.root{background:var(--ink);border-color:var(--ink);color:#fff}
+  .node.root .s{color:#a7b1c2}
+  .node.inforce{background:#eefaf3;border-color:#7fceaa}
+  .node.inforce .s{color:#2f7d57}
+  .node.proposed{background:#fff7e6;border-color:#dfb45e;border-style:dashed}
+  .node.proposed .s{color:#8a6413}
+  .node.sel{outline:2px solid #4f46e5;outline-offset:2px}
+  .bar{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+  .bar .bcol{flex:1 1 320px}
+  .bar .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+  .bar h2{font-size:15px;margin:0 0 3px;font-weight:650}
+  .bar p{margin:0;font-size:12.5px;color:#374151}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:10px}
+  .lg{display:inline-flex;align-items:center;gap:5px}
+  .sw{width:10px;height:10px;border-radius:3px;border:1px solid;display:inline-block}
+  .sw.i{background:#eefaf3;border-color:#7fceaa}
+  .sw.p{background:#fff7e6;border-color:#dfb45e;border-style:dashed}
+  .sw.c{background:#fff;border-color:#d6dae2}
+  .foot{font-size:11px;color:var(--mut);margin-top:14px}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:7px 12px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+  #toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>AI agency — earn quickly</h1>
+      <p class="need">Make money fast selling AI work I can deliver alone. First client inside 3 months. Solo, cheap, using what I already run.</p>
+    </div>
+    <button onclick="say('Queued — the Challenger will re-read the plan')">↻ Re-challenge</button>
+  </div>
+
+  <div class="canvasbox">
+    <div class="canvas" id="canvas"><svg class="edges" id="edges"></svg></div>
+  </div>
+
+  <div class="bar">
+    <div class="bcol">
+      <div class="k">Node</div>
+      <h2 id="dt">—</h2>
+      <p id="dd"></p>
+    </div>
+    <div class="bcol">
+      <div class="k">Challenger · 12 Dec</div>
+      <p>model Y is ~30% cheaper on your two demo prompts <button style="font:inherit;font-size:11.5px;color:#b45309;background:none;border:0;cursor:pointer;padding:0" onclick="sel('b2')">open</button><br>“clients accept a Telegram bot” still untested — 6 weeks <button style="font:inherit;font-size:11.5px;color:#b45309;background:none;border:0;cursor:pointer;padding:0" onclick="sel('d2')">open</button></p>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="lg"><i class="sw i"></i>on the path</span>
+    <span class="lg"><i class="sw p"></i>proposed by the Challenger</span>
+    <span class="lg"><i class="sw c"></i>not taken — why is on the node</span>
+    <span style="margin-left:auto">click a node</span>
+  </div>
+  <p class="foot">Top to bottom, 3 Nov to 21 Nov. Every road not taken is still there, with the reason it stopped.</p>
+</div>
+<div id="toast"></div>
+<script>
+const N = [
+ {id:'intent', parent:null, t:'AI agency — earn quickly', s:'intent · 3-month goal', st:'root',
+  d:'first paying client in 3 months · solo · quick cash · low upfront · Hermes-first'},
+ {id:'d1', parent:'intent', t:'Sell AI chat-bots to local businesses', s:'3 Nov', st:'inforce',
+  d:'Why: easiest offer to explain on a first call, and people around me run shops.<br>Assumes: SMBs here will pay a chat-bot (untested) · a bot ships in under a week (tested).'},
+ {id:'d2', parent:'d1', t:'Build the offer on Hermes', s:'9 Nov', st:'inforce',
+  d:'Why: 9 profiles are already running, and Telegram is the front door I use daily.<br>Assumes: Hermes can serve clients (untested) · clients accept a Telegram bot (untested).'},
+ {id:'d3', parent:'d2', t:'DeepSeek Flash as the default model', s:'21 Nov · you are here', st:'inforce',
+  d:'Why: cheapest, and fast enough for demos.<br>Assumes: quality is enough for demos (tested) · price stays low (untested).'},
+ {id:'b2', parent:'d3', t:'Move client demos to model Y', s:'proposed 12 Dec', st:'proposed',
+  d:'Challenger: model Y is ~30% cheaper on your two demo prompts. Same provider, no new account.<br>Assumes: quality holds on your demos (untested).'},
+ {id:'x1', parent:'d3', t:'DeepSeek Pro', s:'not chosen · ≈5× the price', st:'closed',
+  d:'Not chosen 21 Nov — ≈5× the price for the same demo work. Re-open if Flash fails on a client task.'},
+ {id:'x2', parent:'d3', t:'GPT-class via API', s:'not chosen · cost + lock-in', st:'closed',
+  d:'Not chosen 21 Nov — cost and provider lock-in. Only if a client asks for a specific model.'},
+ {id:'a1', parent:'d2', t:'Lead with a paid automation audit', s:'proposed 12 Dec', st:'proposed',
+  d:'Challenger: two sources say SMBs buy a diagnosis before a bot. The checklist is already written.<br>Assumes: buyers pay €150 (untested).'},
+ {id:'a2', parent:'a1', t:'Cap the audit at two hours for €150', s:'proposed 18 Dec', st:'proposed',
+  d:'Same branch — keeps the first sale small and fast. Assumes: two hours covers the checklist (untested).'},
+ {id:'x3', parent:'d2', t:'n8n cloud', s:'not chosen · €20+/mo', st:'closed',
+  d:'Not chosen 9 Nov — €20+/mo to keep, plus one more tool. Hermes profiles do it for free.'},
+ {id:'x4', parent:'d2', t:'OpenAI Assistants', s:'not chosen · lock-in', st:'closed',
+  d:'Not chosen 9 Nov — provider lock-in.'},
+ {id:'p1', parent:'d1', t:'Resell n8n templates', s:'stopped 5 Dec · no buyer in 2 wks', st:'closed',
+  d:'Tried 5 Dec: template shop + Gumroad. Two weeks, no buyer — stopped. One real buyer would re-open it.'}
+];
+const byId = {}; N.forEach(n => byId[n.id] = n);
+const kids = {}; N.forEach(n => { if (n.parent) (kids[n.parent] = kids[n.parent] || []).push(n); });
+let leaf = 0; const X = {}, D = {};
+function place(n, d){
+  D[n.id] = d;
+  const c = kids[n.id] || [];
+  if (!c.length) { X[n.id] = leaf++; }
+  else { c.forEach(k => place(k, d + 1)); const xs = c.map(k => X[k.id]); X[n.id] = (Math.min(...xs) + Math.max(...xs)) / 2; }
+}
+place(N[0], 0);
+const CW = 176, RH = 104, NW = 160;
+const maxLeaves = leaf;
+const canvas = document.getElementById('canvas');
+canvas.style.width = (20 + (maxLeaves - 1) * CW + NW + 20) + 'px';
+canvas.style.height = (24 + 4 * RH + 92) + 'px';
+N.forEach(n => {
+  const b = document.createElement('button');
+  b.className = 'node ' + n.st; b.dataset.id = n.id;
+  b.style.left = (20 + X[n.id] * CW) + 'px';
+  b.style.top = (24 + D[n.id] * RH) + 'px';
+  b.innerHTML = '<span class="t">' + n.t + '</span><span class="s">' + n.s + '</span>';
+  b.addEventListener('click', () => sel(n.id));
+  canvas.appendChild(b);
+});
+function draw(){
+  const cr = canvas.getBoundingClientRect();
+  let h = '';
+  N.forEach(n => {
+    if (!n.parent) return;
+    const p = canvas.querySelector('[data-id="' + n.parent + '"]').getBoundingClientRect();
+    const c = canvas.querySelector('[data-id="' + n.id + '"]').getBoundingClientRect();
+    const x1 = p.left - cr.left + p.width / 2, y1 = p.bottom - cr.top;
+    const x2 = c.left - cr.left + c.width / 2, y2 = c.top - cr.top;
+    h += '<path class="' + n.st + '" d="M' + x1 + ' ' + y1 + ' C ' + x1 + ' ' + (y1 + (y2 - y1) * .55) + ', ' + x2 + ' ' + (y2 - (y2 - y1) * .45) + ', ' + x2 + ' ' + y2 + '"/>';
+  });
+  const svg = document.getElementById('edges');
+  svg.innerHTML = h;
+  svg.setAttribute('width', canvas.style.width); svg.setAttribute('height', canvas.style.height);
+}
+function sel(id){
+  document.querySelectorAll('.node').forEach(e => e.classList.toggle('sel', e.dataset.id === id));
+  const n = byId[id];
+  document.getElementById('dt').textContent = n.t;
+  document.getElementById('dd').innerHTML = n.d;
+}
+let tt; function say(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800);}
+sel('d2');
+requestAnimationFrame(() => requestAnimationFrame(draw));
+window.addEventListener('resize', draw);
+</script>
+</body>
+</html>

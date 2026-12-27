@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agency — the review</title>
+<style>
+  :root{--bg:#f2f0e9;--paper:#fffdf8;--ink:#1c1a16;--mut:#7b7568;--line:#e0dacd;--acc:#b45309}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:34px 22px 70px}
+  h1{font-size:25px;font-weight:650;margin:0 0 3px;letter-spacing:-.01em}
+  .sub{color:var(--mut);font-size:13px;margin:0 0 24px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px 15px;margin-bottom:12px;box-shadow:0 1px 2px rgba(30,28,23,.03)}
+  .card.done{opacity:.55}
+  .k{display:flex;gap:10px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+  .k .sev{color:#9b2c2c;font-weight:700}
+  .k .sev.med{color:var(--acc)}
+  .q{font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;font-weight:600;font-size:21px;line-height:1.3;letter-spacing:-.01em;margin:0 0 8px}
+  .card p.b{margin:0 0 10px;color:#443f35;font-size:13.5px}
+  .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .acts button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+  .acts button:hover{border-color:#bdb4a0;background:#fff}
+  .acts button.cta{background:var(--ink);border-color:var(--ink);color:#fff}
+  .acts button.quiet{border-color:transparent;color:var(--mut)}
+  .done-line{display:none;font-size:12.5px;color:var(--mut)}
+  .done-line button{font:inherit;font-size:12.5px;color:var(--acc);border:0;background:none;cursor:pointer;text-decoration:underline;padding:0}
+  .card.done .acts{display:none}
+  .card.done .done-line{display:block}
+  .quiet-list{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:12.5px;color:var(--mut)}
+  .quiet-list div{padding:2px 0}
+  .foot{font-size:11.5px;color:var(--mut);margin-top:24px}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;padding:7px 12px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+  #toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI agency — earn quickly</h1>
+  <p class="sub">Reviewed 12 Dec. Two things need you; the rest was quiet.</p>
+
+  <div class="card" id="c1">
+    <div class="k"><span class="sev">High</span><span>Model · decision 3</span></div>
+    <h2 class="q">Model Y is ~30% cheaper on your demos. Switch them?</h2>
+    <p class="b">Same provider, no new account. You picked DeepSeek Flash on 21 Nov.</p>
+    <div class="acts">
+      <button class="cta" onclick="res('c1','Switched the demos to model Y — new branch from 3')">Switch the demos to Y</button>
+      <button onclick="res('c1','Kept DeepSeek Flash')">Keep Flash</button>
+      <button class="quiet" onclick="res('c1','Snoozed until the next review')">Later</button>
+    </div>
+    <div class="done-line">✓ <span id="c1l"></span> · <button onclick="undo('c1')">undo</button></div>
+  </div>
+
+  <div class="card" id="c2">
+    <div class="k"><span class="sev med">Medium</span><span>Assumption · decision 2</span></div>
+    <h2 class="q">Still nobody has answered the Telegram question.</h2>
+    <p class="b">“Will clients accept a bot on Telegram?” — six weeks in, no client has been asked.</p>
+    <div class="acts">
+      <button class="cta" onclick="res('c2','Test queued — ask three clients about a Telegram bot')">Ask three clients</button>
+      <button onclick="res('c2','Left open for now')">Leave it</button>
+    </div>
+    <div class="done-line">✓ <span id="c2l"></span> · <button onclick="undo('c2')">undo</button></div>
+  </div>
+
+  <div class="quiet-list">
+    <div>· n8n templates — still no buyer</div>
+    <div>· n8n cloud price — unchanged</div>
+    <div>· DeepSeek pricing — flat</div>
+  </div>
+
+  <p class="foot">The Challenger only writes when something could change a decision.</p>
+</div>
+<div id="toast"></div>
+<script>
+function res(id, txt){ document.getElementById(id).classList.add('done'); document.getElementById(id + 'l').textContent = txt; say(txt); }
+function undo(id){ document.getElementById(id).classList.remove('done'); }
+let tt; function say(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800);}
+</script>
+</body>
+</html>

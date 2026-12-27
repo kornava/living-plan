@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agency — the garden</title>
+<style>
+  :root{--bg:#f4f7f0;--paper:#fbfcf7;--ink:#1d2a1e;--mut:#6c7a6d;--line:#dfe6d8;--green:#2f5d3f;--amber:#b7791f}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,'Segoe UI',sans-serif;font-size:13px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:26px 22px 44px}
+  h1{font-size:22px;margin:0 0 2px;font-weight:650;letter-spacing:-.01em}
+  .need{margin:0;color:var(--mut);font-size:13px}
+  .stage{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  svg.garden{display:block;width:100%;height:auto}
+  .garden text{font-family:Inter,-apple-system,'Segoe UI',sans-serif}
+  .gl{font-size:13px;font-weight:600;fill:#1d2a1e}
+  .gs{font-size:10.5px;fill:#7d8a7a}
+  .gp{fill:#8a6a20}
+  .gc{fill:#8a8375}
+  .mk{cursor:pointer}
+  .mk:hover .gl{fill:#b7791f}
+  .ring{opacity:0;transition:opacity .12s}
+  .mk.sel .ring{opacity:1}
+  .detail{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+  .detail .k{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}
+  .detail h2{font-size:15px;margin:2px 0 2px;font-weight:650}
+  .detail p{margin:0;font-size:12.5px;color:#42503f}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:10px;align-items:center}
+  .lg{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .dot.g{background:var(--green)}
+  .dot.a{border:1.5px dashed var(--amber);background:#f8ecd4}
+  .dot.c{background:#b3ac9e}
+  .foot{font-size:11px;color:var(--mut);margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI agency — earn quickly</h1>
+  <p class="need">Make money fast selling AI work I can deliver alone. First client inside 3 months. Solo, cheap, using what I already run.</p>
+
+  <div class="stage">
+    <svg class="garden" viewBox="0 0 1120 800" id="garden">
+      <!-- stem down from the intent -->
+      <path d="M540 70 C 533 150, 547 220, 540 300 C 533 380, 547 460, 540 540 C 533 620, 547 680, 540 740" fill="none" stroke="#2f5d3f" stroke-width="3.5" stroke-linecap="round"/>
+
+      <!-- leaves -->
+      <g fill="#a9c9aa" opacity=".7">
+        <path d="M541 150 C 580 140, 600 112, 590 92 C 568 98, 546 122, 541 150 Z"/>
+        <path d="M539 330 C 500 322, 480 296, 490 276 C 512 282, 534 304, 539 330 Z"/>
+        <path d="M541 500 C 580 490, 600 462, 590 442 C 568 448, 546 472, 541 500 Z"/>
+        <path d="M539 690 C 500 682, 480 656, 490 636 C 512 642, 534 664, 539 690 Z"/>
+      </g>
+
+      <!-- closed shoots -->
+      <g fill="none" stroke="#b3ac9e" stroke-width="1.8" stroke-dasharray="3 4" stroke-linecap="round">
+        <path d="M540 200 C 470 215, 350 240, 270 260"/>
+        <path d="M540 400 C 470 420, 350 445, 270 460"/>
+        <path d="M540 580 C 470 600, 350 625, 270 640"/>
+      </g>
+      <!-- proposed shoots -->
+      <g fill="none" stroke="#b7791f" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round">
+        <path d="M540 400 C 620 390, 720 365, 790 350"/>
+        <path d="M790 350 C 790 385, 790 410, 790 440"/>
+        <path d="M540 400 C 620 450, 720 505, 790 530"/>
+        <path d="M540 580 C 620 585, 720 600, 790 610"/>
+        <path d="M540 580 C 630 620, 720 665, 790 690"/>
+      </g>
+
+      <text class="gl" x="540" y="38" text-anchor="middle">AI agency — earn quickly</text>
+      <text class="gs" x="540" y="54" text-anchor="middle">intent · first paying client in 3 months</text>
+
+      <g id="marks"></g>
+    </svg>
+  </div>
+
+  <div class="detail" id="detail"></div>
+
+  <div class="legend">
+    <span class="lg"><i class="dot g"></i>on the path</span>
+    <span class="lg"><i class="dot a"></i>proposed by the Challenger</span>
+    <span class="lg"><i class="dot c"></i>stopped — reason beside it</span>
+    <span style="margin-left:auto">click a node</span>
+  </div>
+  <p class="foot">Grows from the intent at the top, down.</p>
+</div>
+<script>
+const P = [
+ {id:'d1', x:540, y:200, k:'inforce', t:'Sell AI chat-bots to local businesses', s:'3 Nov', lx:570, ly:196, a:'start',
+  d:'Easiest offer to explain on a first call; people around me run shops. Assumes: SMBs will pay a chat-bot (untested) · a bot ships in a week (tested).'},
+ {id:'d2', x:540, y:400, k:'inforce', t:'Build the offer on Hermes', s:'9 Nov', lx:570, ly:396, a:'start',
+  d:'9 profiles already running; Telegram is the front door I use daily. Assumes: Hermes can serve clients (untested) · clients accept a Telegram bot (untested).'},
+ {id:'d3', x:540, y:580, k:'inforce', t:'DeepSeek Flash as the default model', s:'21 Nov · you are here', lx:570, ly:576, a:'start',
+  d:'Cheapest, fast enough for demos. Assumes: quality is enough (tested) · price stays low (untested).'},
+ {id:'p1', x:270, y:260, k:'closed', t:'Resell n8n templates', s:'stopped 5 Dec · no buyer in 2 wks', lx:252, ly:256, a:'end',
+  d:'Two weeks of template shop + Gumroad. No buyer — stopped. One paid order would re-open it.'},
+ {id:'x3', x:270, y:460, k:'closed', t:'n8n cloud', s:'not chosen 9 Nov · €20+/mo', lx:252, ly:456, a:'end', d:'€20+/mo plus one more tool. Hermes profiles do it free.'},
+ {id:'x1', x:270, y:640, k:'closed', t:'DeepSeek Pro', s:'not chosen 21 Nov · ≈5× price', lx:252, ly:636, a:'end', d:'≈5× the price of Flash for the same demo work.'},
+ {id:'a1', x:790, y:350, k:'proposed', t:'Lead with a paid automation audit', s:'proposed 12 Dec', lx:816, ly:346, a:'start',
+  d:'SMBs buy a diagnosis before a bot — two sources. Assumes: buyers pay €150 (untested).'},
+ {id:'a2', x:790, y:440, k:'proposed', t:'Cap the audit at two hours for €150', s:'proposed 18 Dec', lx:816, ly:436, a:'start',
+  d:'Keeps the first sale small and fast. Assumes: two hours covers the checklist (untested).'},
+ {id:'x4', x:790, y:530, k:'closed', t:'OpenAI Assistants', s:'not chosen 9 Nov · lock-in', lx:816, ly:526, a:'start', d:'Provider lock-in.'},
+ {id:'b2', x:790, y:610, k:'proposed', t:'Move client demos to model Y', s:'proposed 12 Dec', lx:816, ly:606, a:'start',
+  d:'~30% cheaper on your two demo prompts. Same provider. Assumes: quality holds (untested).'},
+ {id:'x2', x:790, y:690, k:'closed', t:'GPT-class via API', s:'not chosen 21 Nov · cost + lock-in', lx:816, ly:686, a:'start', d:'Cost and provider lock-in.'}
+];
+let h = '';
+P.forEach(p => {
+  h += '<g class="mk" data-id="' + p.id + '" onclick="pick(\'' + p.id + '\')">';
+  h += '<circle class="ring" cx="' + p.x + '" cy="' + p.y + '" r="15" fill="none" stroke="#b7791f" stroke-width="1.4"/>';
+  if (p.k === 'inforce') h += '<circle cx="' + p.x + '" cy="' + p.y + '" r="8" fill="#2f5d3f"/><circle cx="' + p.x + '" cy="' + p.y + '" r="3" fill="#fbfcf7"/>';
+  if (p.k === 'proposed') h += '<circle cx="' + p.x + '" cy="' + p.y + '" r="8" fill="#fbf4e3" stroke="#b7791f" stroke-width="2" stroke-dasharray="3 3"/>';
+  if (p.k === 'closed') h += '<circle cx="' + p.x + '" cy="' + p.y + '" r="7" fill="#eeebe2" stroke="#b3ac9e" stroke-width="1.5"/><path d="M' + (p.x-3) + ' ' + (p.y-3) + ' l6 6 M' + (p.x+3) + ' ' + (p.y-3) + ' l-6 6" stroke="#8d8371" stroke-width="1.5" stroke-linecap="round"/>';
+  const cls = p.k === 'proposed' ? 'gl gp' : (p.k === 'closed' ? 'gl gc' : 'gl');
+  h += '<text class="' + cls + '" x="' + p.lx + '" y="' + p.ly + '" text-anchor="' + p.a + '">' + p.t + '</text>';
+  h += '<text class="gs" x="' + p.lx + '" y="' + (p.ly + 15) + '" text-anchor="' + p.a + '">' + p.s + '</text>';
+  h += '</g>';
+});
+document.getElementById('marks').innerHTML = h;
+function pick(id){
+  document.querySelectorAll('.mk').forEach(g => g.classList.toggle('sel', g.dataset.id === id));
+  const p = P.find(x => x.id === id);
+  document.getElementById('detail').innerHTML = '<div class="k">' + p.s + '</div><h2>' + p.t + '</h2><p>' + p.d + '</p>';
+}
+pick('d2');
+</script>
+</body>
+</html>

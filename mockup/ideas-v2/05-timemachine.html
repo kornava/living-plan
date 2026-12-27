@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agency — the time machine</title>
+<style>
+  :root{--bg:#0f1218;--panel:#161c26;--ink:#e9edf4;--mut:#8894a8;--line:#232c3d;--acc:#f5a524;--blue:#60a5fa}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font-family:Inter,-apple-system,'Segoe UI',sans-serif;font-size:13px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:30px 22px 60px}
+  h1{font-size:23px;margin:0 0 2px;font-weight:650;letter-spacing:-.01em}
+  .need{color:var(--mut);margin:0 0 20px;font-size:13px}
+  .now{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  .date{font-size:30px;font-weight:650;letter-spacing:-.02em}
+  .stats{display:flex;gap:8px;flex-wrap:wrap}
+  .st{border:1px solid var(--line);border-radius:10px;padding:5px 10px;min-width:80px}
+  .st .n{font-size:18px;font-weight:650;line-height:1.1}
+  .st .l{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .timeline{margin-top:8px;position:relative;padding-left:22px}
+  .timeline:before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .m{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;position:relative;padding:9px 0 9px 6px}
+  .m:before{content:'';position:absolute;left:-22px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+  .m.sel:before{border-color:var(--acc);background:var(--acc)}
+  .m .dt{font-size:11px;color:var(--mut);letter-spacing:.04em}
+  .m .tx{font-size:13.5px;color:#c9d2e2}
+  .m.sel .tx{color:#fff}
+  .m.future .tx{opacity:.35}
+  .m.future .dt{opacity:.35}
+  .foot{font-size:11px;color:var(--mut);margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI agency — earn quickly</h1>
+  <p class="need">Make money fast selling AI work I can deliver alone. First client inside 3 months. Solo, cheap, using what I already run.</p>
+
+  <div class="now">
+    <div class="date" id="bigdate">12 Dec 2026</div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="timeline" id="tl"></div>
+
+  <p class="foot">Pick a date to see what the plan was then. The future is dimmed on purpose.</p>
+</div>
+<script>
+const EV = [
+  {d:0,  date:'3 Nov',  t:'Intent written. Decision 1 — sell AI chat-bots to local businesses.'},
+  {d:6,  date:'9 Nov',  t:'Decision 2 — build the offer on Hermes.'},
+  {d:18, date:'21 Nov', t:'Decision 3 — DeepSeek Flash as the default model. You are here.'},
+  {d:32, date:'5 Dec',  t:'Stopped: Resell n8n templates. Two weeks, no buyer.'},
+  {d:39, date:'12 Dec', t:'Challenger review — model Y is cheaper; Telegram assumption still untested.'},
+  {d:39, date:'12 Dec', t:'Proposed: paid automation audit (from 2) · model Y demos (from 3).'},
+  {d:45, date:'18 Dec', t:'Proposed: cap the audit at two hours for €150.'},
+  {d:53, date:'26 Dec', t:'Next review due.'}
+];
+const START = Date.UTC(2026,10,3);
+function fmt(d){ const dt=new Date(START+d*86400000); return dt.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getUTCMonth()]+' '+dt.getUTCFullYear(); }
+let cur = 39;
+function render(){
+  document.getElementById('bigdate').textContent = fmt(cur);
+  const inforce = EV.filter(e => e.d <= cur && /Decision/.test(e.t)).length;
+  const stopped = EV.filter(e => e.d <= cur && /Stopped/.test(e.t)).length;
+  const prop = (cur >= 39 ? 1 : 0) + (cur >= 45 ? 1 : 0);
+  const find = cur >= 39 ? 2 : 0;
+  document.getElementById('stats').innerHTML =
+    '<div class="st"><div class="n">' + inforce + '</div><div class="l">in force</div></div>' +
+    '<div class="st"><div class="n">' + stopped + '</div><div class="l">stopped</div></div>' +
+    '<div class="st"><div class="n">' + prop + '</div><div class="l">proposed</div></div>' +
+    '<div class="st"><div class="n">' + find + '</div><div class="l">findings</div></div>';
+  document.getElementById('tl').innerHTML = EV.map((e, i) =>
+    '<button class="m ' + (e.d === cur ? 'sel ' : '') + (e.d > cur ? 'future' : '') + '" onclick="cur=' + e.d + ';render()">' +
+    '<span class="dt">' + e.date + '</span><br><span class="tx">' + e.t + '</span></button>'
+  ).join('');
+}
+render();
+</script>
+</body>
+</html>
